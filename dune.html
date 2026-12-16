@@ -1,0 +1,1476 @@
+Analyzed index.html:L1-800
+Analyzed index.html:L801-1468
+Analyzed index.html:L515-800
+
+Here is the final replenished [index.html](file:///home/elan/Documents/Codex/2026-12-15/files-pasted-by-the-user-project/outputs/index.html) with all visual upgrades and the continuously flowing background spice field:
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090907"><title>DUNE — The Chronicles of Arrakis</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@300;400;500&display=swap');
+:root{
+  --ink:#090907;--paper:#e7dcc6;--muted:#998d77;--gold:#c7a46a;--rust:#b95d36;--blue:#8db5bc;--line:#514632;
+  --emerald:#547b60;--crimson:#9a3c2d;--violet:#8a7ca3;--ibad:#7bc0cc;
+  --serif:'Cormorant Garamond',Georgia,serif;--mono:'DM Mono',monospace
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--serif);overflow-x:hidden}
+button,input{font:inherit}
+button{color:inherit}
+a{color:inherit}
+
+/* Atmospheric spice currents, dust & grain */
+.spice-veil{position:fixed;inset:-12%;pointer-events:none;z-index:1;opacity:.34;background:radial-gradient(ellipse 46% 28% at 22% 72%,#d6813224,transparent 70%),radial-gradient(ellipse 52% 30% at 78% 36%,#f0b04e1e,transparent 72%),radial-gradient(ellipse 38% 24% at 52% 88%,#7bc0cc12,transparent 70%);filter:blur(26px);animation:spiceDrift 24s ease-in-out infinite alternate}
+@keyframes spiceDrift{0%{transform:translate3d(-2%,1%,0) scale(1)}50%{transform:translate3d(2.5%,-2%,0) scale(1.04)}100%{transform:translate3d(-1.5%,-3%,0) scale(1.02)}}
+#dust{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.86;mix-blend-mode:screen}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+
+/* Intro */
+.intro{position:fixed;z-index:10;inset:0;background:#080807;display:grid;place-items:center;transition:opacity 1s,visibility 1s}
+.intro.off{opacity:0;visibility:hidden;pointer-events:none}
+.intro-art{position:absolute;inset:0;background:linear-gradient(180deg,#080807 3%,transparent 40%,#110e0a 100%),radial-gradient(ellipse at 50% 78%,#88532d 0,#563c25 12%,#241d15 35%,#090907 72%);overflow:hidden}
+.intro-art:before,.hero:before{content:"";position:absolute;inset:40% -10% -10%;background:repeating-linear-gradient(172deg,transparent 0 70px,#d3a05b10 71px,#d3a05b10 73px,transparent 75px 140px);transform:skewY(-3deg);animation:drift 28s linear infinite}
+.intro-ring{position:absolute;left:50%;top:50%;width:min(68vw,620px);height:min(68vw,620px);transform:translate(-50%,-50%);border-radius:50%;border:1px solid #c7a46a1c;box-shadow:inset 0 0 80px #c7a46a0d;pointer-events:none;animation:spinSlow 90s linear infinite}
+.intro-ring:after{content:"";position:absolute;inset:38px;border-radius:50%;border:1px dashed #8db5bc22}
+.worm{position:absolute;width:min(85vw,950px);height:190px;left:50%;bottom:9%;transform:translateX(-50%);border-radius:50% 50% 20% 20%;border-top:2px solid #d29e58;filter:drop-shadow(0 0 28px #d29e58aa);opacity:.38;clip-path:polygon(0 100%,6% 65%,17% 36%,28% 18%,39% 8%,52% 12%,66% 26%,80% 48%,94% 72%,100% 100%);background:linear-gradient(180deg,#ce96534c,transparent);animation:rise 4s ease-in-out infinite alternate}
+.intro-content{text-align:center;position:relative;z-index:1;padding:24px}
+.eyebrow,.kicker,.meta,.nav,.tag,.small,button,.event-meta,.source{font-family:var(--mono);text-transform:uppercase;letter-spacing:.15em}
+.eyebrow{color:var(--gold);font-size:10px}
+.intro h1{font-size:clamp(70px,13vw,170px);font-weight:300;letter-spacing:.09em;line-height:.76;margin:32px 0 20px}
+.intro h1 span{display:block;font-size:.19em;letter-spacing:.42em;margin-top:25px;color:var(--gold)}
+.intro p{font-size:clamp(16px,2vw,24px);font-style:italic;color:#d6c7ad;margin:32px 0 42px}
+.enter,.outline{background:transparent;border:1px solid #bd9a61;padding:15px 24px;color:var(--gold);cursor:pointer;transition:.3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.enter:hover,.outline:hover,.outline.active{background:#bd9a611c;box-shadow:0 0 34px #bd9a6125;border-color:var(--gold)}
+.skip{position:absolute;right:28px;top:27px;background:none;border:0;color:#998d77;font-size:10px;cursor:pointer;z-index:2}
+
+/* Header & Mobile Nav */
+.topbar{position:fixed;z-index:7;top:0;left:0;right:0;height:68px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#090907f0,#090907a0 70%,transparent);border-bottom:1px solid #ffffff0f;backdrop-filter:blur(6px)}
+.brand{color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.brand-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.nav{display:flex;gap:22px;font-size:9px;color:#b4a78e}
+.nav a{text-decoration:none;opacity:.75;transition:.25s;position:relative;padding:4px 0}
+.nav a:hover,.nav a.active{color:var(--gold);opacity:1}
+.nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--gold)}
+.tools{display:flex;gap:9px;align-items:center}
+.iconbtn{background:#0d0c09aa;border:1px solid #ffffff24;color:#c9b995;font-size:9px;padding:9px 11px;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:7px}
+.iconbtn:hover{border-color:var(--gold);color:var(--gold)}
+.eq-bars{display:inline-flex;align-items:flex-end;gap:2px;height:10px}
+.eq-bars span{width:2px;height:3px;background:var(--gold);display:block;transition:height .2s}
+.playing .eq-bars span:nth-child(1){animation:eq .7s ease-in-out infinite alternate}
+.playing .eq-bars span:nth-child(2){animation:eq .5s ease-in-out .15s infinite alternate}
+.playing .eq-bars span:nth-child(3){animation:eq .85s ease-in-out .3s infinite alternate}
+@keyframes eq{from{height:2px}to{height:10px}}
+.menu{display:none}
+.mobile-nav{display:none;position:fixed;inset:58px 0 0;z-index:8;background:#090907f7;backdrop-filter:blur(10px);padding:28px 6vw;flex-direction:column;gap:14px;border-top:1px solid var(--line)}
+.mobile-nav.open{display:flex}
+.mobile-nav a{font:12px var(--mono);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:14px 4px;border-bottom:1px solid #ffffff12;color:var(--paper)}
+.mobile-nav a:hover{color:var(--gold)}
+
+/* Audio panel */
+.audio-panel{display:none;position:fixed;right:4vw;top:74px;width:min(350px,92vw);padding:20px;background:#0c0b09f2;border:1px solid #8c7147;box-shadow:0 14px 45px #000d;z-index:9;backdrop-filter:blur(8px)}
+.audio-panel.open{display:block}
+.audio-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.audio-panel h3{font-size:22px;font-weight:400;margin:0}
+.track-choice{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:none;border:0;border-top:1px solid #ffffff19;color:#c8b99f;padding:12px 3px;cursor:pointer;font:10px var(--mono);letter-spacing:.08em;transition:.2s}
+.track-choice:hover,.track-choice.active{color:var(--gold)}
+.audio-row{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font:9px var(--mono);margin-top:12px}
+.audio-row input{width:145px;accent-color:#c7a46a}
+
+/* Chapter Progress Rail */
+.chapter-rail{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.rail-dot{display:flex;align-items:center;gap:8px;text-decoration:none;opacity:.45;transition:.25s}
+.rail-dot span{font:8px var(--mono);letter-spacing:.14em;color:var(--gold);opacity:0;transform:translateX(6px);transition:.25s;pointer-events:none;text-transform:uppercase}
+.rail-dot i{width:6px;height:6px;border-radius:50%;border:1px solid var(--gold);display:block;transition:.25s}
+.rail-dot:hover,.rail-dot.active{opacity:1}
+.rail-dot:hover span,.rail-dot.active span{opacity:1;transform:none}
+.rail-dot.active i{background:var(--gold);box-shadow:0 0 10px var(--gold);transform:scale(1.25)}
+
+/* Hero */
+.hero{height:100svh;min-height:680px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 52% 91%,#a65c2d 0,#754323 12%,#3b2a1c 35%,#17130f 64%,#090907 85%)}
+.hero:after{content:"";position:absolute;inset:45% -10% -20%;background:repeating-linear-gradient(176deg,transparent 0 86px,#e3ad6514 88px,#e3ad6514 90px,transparent 92px 160px);transform:skewY(-4deg)}
+.hero:before{inset:30% -15% -5%;background:linear-gradient(180deg,transparent,#0909078c),radial-gradient(ellipse at 45% 90%,#edb97855,transparent 55%);z-index:1}
+.hero-scene{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:saturate(.68) contrast(1.12)}
+.hero-scene .layer{transition:transform .35s ease-out}
+.silhouette{fill:#17120f;stroke:#b28b60;stroke-opacity:.18;stroke-width:1}
+.worm-ridge{fill:none;stroke:#d7a86d;stroke-opacity:.16;stroke-width:1;filter:blur(1px)}
+.spice-glow{fill:#ffd88a;filter:drop-shadow(0 0 4px #b96f25);animation:spicepulse 2.8s infinite alternate}
+@keyframes spicepulse{to{opacity:.25;filter:drop-shadow(0 0 18px #f3aa36)}}
+.hero-inner{position:absolute;z-index:3;left:10vw;top:24%;max-width:720px}
+.hero h2{font-size:clamp(52px,9vw,124px);font-weight:300;line-height:.82;letter-spacing:.02em;margin:28px 0}
+.hero h2 em{font-style:normal;color:var(--gold)}
+.hero .desc{font-size:20px;color:#c8b99f;max-width:460px;line-height:1.5}
+.hero-actions{display:flex;gap:15px;margin-top:34px;flex-wrap:wrap}
+.hero-bottom{position:absolute;z-index:2;bottom:34px;left:4vw;right:4vw;display:flex;justify-content:space-between;align-items:end}
+.scroll{font:10px var(--mono);letter-spacing:.2em;color:var(--gold)}
+.hero-index{font:10px var(--mono);color:#a4957b}
+
+/* Sections & Story Beats */
+.section{padding:120px 9vw;position:relative;scroll-margin-top:70px;overflow:hidden}
+.section:after{content:"";position:absolute;z-index:0;pointer-events:none;inset:0;opacity:.32}
+.section>*{position:relative;z-index:1}
+.chapter-mark{font:10px var(--mono);letter-spacing:.2em;color:var(--gold);border-left:1px solid var(--rust);padding:6px 14px;margin:40px 0 0}
+.chapter-mark b{color:var(--paper);font-weight:400;letter-spacing:.05em}
+.story-beat{display:grid;grid-template-columns:1fr 2fr;gap:45px;border-top:1px solid #514632;border-bottom:1px solid #514632;padding:26px 0;margin:28px 0 46px;align-items:start}
+.story-beat blockquote{font-size:clamp(24px,3vw,37px);line-height:1.12;margin:0;color:#dfc99e;font-style:italic}
+.story-beat p{font-size:17px;color:#b7aa90;line-height:1.65;margin:0;max-width:730px}
+.scene-label{position:absolute;right:5vw;top:42%;writing-mode:vertical-rl;color:#c7a46a44;font:10px var(--mono);letter-spacing:.25em;pointer-events:none}
+.section-head{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:44px}
+.kicker{font-size:10px;color:var(--gold)}
+h2.title{font-size:clamp(44px,6vw,84px);font-weight:300;margin:9px 0 0;line-height:.95}
+.section-intro{max-width:340px;color:var(--muted);font-size:18px;line-height:1.5}
+
+/* 01 Timeline */
+.timeline{background:linear-gradient(180deg,#0b0b09,#15100a 60%,#0b0b09)}
+.timeline:after{background:radial-gradient(ellipse at 92% 10%,#c7853c24,transparent 28%),repeating-linear-gradient(176deg,transparent 0 118px,#bf8e4810 119px,transparent 121px 240px)}
+.filterbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 42px}
+.filter{border:1px solid #62543c;background:none;color:#b7a98c;padding:9px 14px;font:9px var(--mono);letter-spacing:.12em;cursor:pointer;transition:.25s}
+.filter:hover{border-color:#a88955;color:var(--paper)}
+.filter.active{border-color:var(--gold);color:var(--gold);background:#c7a46a18;box-shadow:0 0 16px #c7a46a1a}
+.era-label{font:10px var(--mono);letter-spacing:.2em;color:var(--rust);margin:42px 0 20px;display:flex;align-items:center;gap:12px}
+.era-label:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#b95d3644,transparent)}
+.events{border-left:1px solid #8c7348;margin-left:10px}
+.event{display:grid;grid-template-columns:110px minmax(220px,1fr) minmax(280px,.9fr);gap:18px 24px;padding:30px 20px 30px 28px;position:relative;border-bottom:1px solid #ffffff0c;cursor:pointer;opacity:.42;transform:translateY(22px);transition:opacity .7s,transform .7s,background .35s,border-color .35s}
+.event.in-view{opacity:1;transform:none}
+.event:before{content:"";position:absolute;left:-5px;top:31px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px #c7a46a;transition:.3s}
+.event:hover,.event.open{background:linear-gradient(90deg,#c7a46a16,transparent 75%);border-bottom-color:#c7a46a33}
+.event:hover:before,.event.open:before{transform:scale(1.35);background:#ffd98e}
+.event-year{font:11px var(--mono);color:var(--gold)}
+.event h3{margin:0 0 6px;font-size:25px;font-weight:400}
+.event p{color:var(--muted);margin:0;font-size:16px;line-height:1.4;max-width:520px}
+.tag{font-size:8px;color:var(--blue);border:1px solid #8db5bc55;height:max-content;padding:6px 8px;white-space:nowrap;width:max-content;grid-column:2;grid-row:2}
+.event-detail{display:none;grid-column:2/4;grid-row:3;padding:20px 0 4px;color:#c6b99f;line-height:1.65;font-size:16px;max-width:74%;background:linear-gradient(90deg,#090907eb,#090907b8,transparent)}
+.event.open .event-detail{display:block}
+.event-detail strong{color:var(--gold);font-weight:400}
+.event-scene{display:block;position:absolute;right:0;top:0;width:50%;height:100%;margin:0;opacity:.34;pointer-events:none;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent,#000 35%);background:linear-gradient(#171714,#30251a 58%,#9b572d 59%,#d0934e 72%,#54331f);border-left:1px solid #a47c4922;overflow:hidden;transition:opacity .45s,filter .45s}
+.event:hover .event-scene,.event.open .event-scene{opacity:.66;filter:saturate(1.18) contrast(1.06)}
+.event-scene svg{width:100%;height:100%;display:block}
+.event-scene .variant{transform-box:fill-box}
+.event>div:nth-child(2),.event-year,.event .tag,.event-detail{position:relative;z-index:1}
+.event:not(.in-view) .event-scene *{animation-play-state:paused!important}
+.event.in-view .event-scene *{animation-play-state:running!important}
+.event-scene .grain-fall{animation:grains 3s linear infinite}
+.event-scene .worm-rise{transform-origin:50% 100%;animation:wormRise 5s ease-in-out infinite}
+.event-scene .rig{animation:rigShake .55s ease-in-out infinite alternate;transform-origin:center}
+.event-scene .thopter{animation:thopter 4s ease-in-out infinite}
+.event-scene .sandwave{animation:sandwave 5s ease-in-out infinite alternate}
+@keyframes grains{to{transform:translateY(50px);opacity:.15}}
+@keyframes wormRise{0%,30%{transform:translateY(38px) scaleY(.65);opacity:.55}62%,100%{transform:translateY(-3px) scaleY(1);opacity:1}}
+@keyframes rigShake{to{transform:translate(1px,-1px) rotate(.5deg)}}
+@keyframes thopter{0%,100%{transform:translate(0,0)}50%{transform:translate(-32px,-16px)}}
+@keyframes sandwave{to{transform:translateX(25px)}}
+
+/* 02 Characters — Portrait Medallions, Allegiance Tints & Compare Mode */
+.character{background:linear-gradient(135deg,#12100b,#090907 72%)}
+.character:after{background:radial-gradient(ellipse at 0 55%,#43515226,transparent 38%),linear-gradient(110deg,transparent 65%,#ad8a5414)}
+.char-tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;align-items:center}
+.char-tools input,.search-panel input{background:#11100d;border:1px solid #514632;color:var(--paper);padding:12px 14px;outline:none;min-width:240px}
+.char-tools input:focus,.search-panel input:focus{border-color:var(--gold)}
+.char-filters{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.compare-banner{display:none;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;margin-bottom:20px;border:1px solid var(--gold);background:#c7a46a14;font:10px var(--mono);letter-spacing:.12em;color:var(--gold)}
+.compare-banner.on{display:flex}
+.char-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.char{padding:20px;border:1px solid #ffffff12;border-top:2px solid var(--accent,var(--gold));background:radial-gradient(circle at 85% 15%,var(--glow,#c7a46a12),transparent 55%),linear-gradient(155deg,#17130e,#0b0a08);min-height:228px;cursor:pointer;transition:.32s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.char:hover{transform:translateY(-4px);border-color:var(--accent,var(--gold));box-shadow:0 12px 30px #0008,0 0 24px var(--glow,#c7a46a18)}
+.char.picked{outline:2px solid var(--ibad);box-shadow:0 0 28px #7bc0cc44}
+.char-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.char-portrait{width:54px;height:54px;flex-shrink:0;border-radius:50%;border:1px solid #ffffff1c;background:#0e0c09;padding:4px;box-shadow:inset 0 0 18px var(--glow,#c7a46a18)}
+.char-portrait svg{width:100%;height:100%;display:block}
+.char-badge{font:8px var(--mono);letter-spacing:.14em;color:var(--accent,var(--gold));border:1px solid currentColor;padding:3px 7px;opacity:.82}
+.char h3{font-size:24px;font-weight:400;margin:14px 0 3px}
+.char small{font:9px var(--mono);color:var(--blue);letter-spacing:.12em;text-transform:uppercase}
+.char p{font-size:15px;color:var(--muted);line-height:1.4;margin:10px 0 0}
+.char-foot{margin-top:auto;padding-top:12px;font:8px var(--mono);letter-spacing:.14em;color:#8a7d65;display:flex;justify-content:space-between}
+
+/* 03 Great Houses — Imperial Nexus + Heraldic Crest Cards */
+.houses-sec{background:radial-gradient(ellipse at 20% 25%,#1b150f,transparent 50%),linear-gradient(180deg,#090907,#0f0c09 50%,#090907)}
+.nexus-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;border:1px solid #514632;background:linear-gradient(145deg,#120f0b,#090907);padding:24px;margin-bottom:30px;align-items:center}
+.nexus-svg{width:100%;max-height:310px;display:block}
+.nexus-node{cursor:pointer;transition:.25s}
+.nexus-node circle{transition:.25s}
+.nexus-node:hover circle,.nexus-node.active circle{filter:drop-shadow(0 0 10px currentColor);stroke-width:2}
+.nexus-edge{transition:opacity .3s,stroke-width .3s}
+.nexus-panel{border-left:1px solid var(--line);padding-left:24px}
+.nexus-panel h3{font-size:32px;font-weight:300;margin:8px 0 10px}
+.nexus-panel p{color:var(--muted);font-size:16px;line-height:1.55;margin:0 0 14px}
+.nexus-legend{display:flex;flex-wrap:wrap;gap:14px;font:9px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.nexus-legend span{display:inline-flex;align-items:center;gap:6px}
+.nexus-legend i{width:14px;height:2px;display:inline-block}
+.house-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.house-card{position:relative;padding:26px;border:1px solid #493f2d;background:radial-gradient(ellipse at 90% 10%,var(--glow,#c7a46a14),transparent 55%),linear-gradient(160deg,#15110c,#0a0907);cursor:pointer;transition:.32s;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.house-card:hover,.house-card.active{transform:translateY(-4px);border-color:var(--accent,var(--gold));box-shadow:0 12px 32px #0009,0 0 28px var(--glow,#c7a46a1a)}
+.house-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.house-crest{width:62px;height:62px;flex-shrink:0}
+.house-crest svg{width:100%;height:100%;display:block}
+.house-world{font:9px var(--mono);letter-spacing:.15em;color:var(--accent,var(--gold));text-transform:uppercase}
+.house-card h3{font-size:30px;font-weight:400;margin:0;letter-spacing:.04em}
+.house-card p{font-size:15px;color:var(--muted);line-height:1.5;margin:0}
+.house-meta{margin-top:auto;padding-top:12px;border-top:1px solid #ffffff12;display:flex;justify-content:space-between;align-items:center;font:9px var(--mono);letter-spacing:.12em;color:var(--blue)}
+
+/* 04 Prophecy Engine — Interactive Astrolabe & Mechanism Readout */
+.prophecy{background:radial-gradient(ellipse at 74% 35%,#22323a 0,#111a1b 28%,#0a0a09 72%)}
+.prophecy:after{background:repeating-radial-gradient(ellipse at 82% 40%,transparent 0 65px,#91b3b314 66px,transparent 68px 120px)}
+.prophecy-content{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.astrolabe-box{position:relative;border:1px solid #415557;background:radial-gradient(circle at 50% 50%,#142226,#090c0c 72%);padding:26px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.astrolabe-svg{width:min(100%,390px);height:auto;display:block}
+.astro-ring-slow{transform-origin:200px 200px;animation:spinSlow 50s linear infinite}
+.astro-ring-rev{transform-origin:200px 200px;animation:spinSlow 36s linear infinite reverse}
+.astro-node{cursor:pointer;transition:.25s}
+.astro-node:hover circle,.astro-node.active circle{fill:#7bc0cc;r:11;filter:drop-shadow(0 0 12px #7bc0cc)}
+.quote-mini{text-align:center;font-size:clamp(22px,2.5vw,32px);font-weight:300;line-height:1.2;color:#e3d2b1;margin:0}
+.quote-mini span{display:block;font:10px var(--mono);color:var(--blue);letter-spacing:.18em;margin-top:8px}
+.prop-engine{display:flex;flex-direction:column;gap:18px}
+.prop-list{border-top:1px solid #566866}
+.prop{border-bottom:1px solid #566866;padding:16px 8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.25s}
+.prop:hover,.prop.active{background:linear-gradient(90deg,#7bc0cc14,transparent);padding-left:14px}
+.prop strong{font-size:22px;font-weight:400;transition:.2s}
+.prop.active strong,.prop:hover strong{color:var(--gold)}
+.prop i{font:10px var(--mono);color:var(--blue);font-style:normal}
+.prop-readout{border:1px solid #4d6363;background:#0b1112cc;padding:22px}
+.prop-stages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.prop-stage{border-top:1px solid var(--blue);padding-top:10px}
+.prop-stage span{display:block;font:8px var(--mono);letter-spacing:.15em;color:var(--gold);margin-bottom:5px}
+.prop-stage b{font-size:14px;font-weight:400;color:#d6cbb5;line-height:1.4;display:block}
+
+/* 05 Planetary Field Notes — Topographical Arrakis Map + Wormsign + Ecology Toggle */
+.planet{background:#0c0b09;overflow:hidden}
+.planet:after{background:radial-gradient(ellipse at 90% 45%,#b66c3224,transparent 35%),repeating-linear-gradient(170deg,transparent 0 160px,#bd8a5110 161px,transparent 163px 310px)}
+.planet-controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.planet-wrap{display:grid;grid-template-columns:1.25fr .75fr;min-height:520px;border:1px solid #5c492d;background:#0e0c09}
+.arrakis{position:relative;overflow:hidden;min-height:460px;cursor:crosshair;background:radial-gradient(ellipse at 40% 82%,#b46730,#7d4220 26%,#3c2519 56%,#130f0c 88%);transition:background .8s ease}
+.arrakis.green-era{background:radial-gradient(ellipse at 40% 82%,#4d6c47,#2f4a34 28%,#1c2e24 58%,#0d1310 88%)}
+.arrakis-topo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.arrakis.green-era .topo-sand{stroke:#84b887;stroke-opacity:.28}
+.arrakis.green-era .spice-zone{opacity:.18}
+.arrakis.green-era .water-vein{opacity:.65}
+.water-vein{opacity:0;transition:opacity .8s}
+.thumper-ring{position:absolute;width:18px;height:18px;border-radius:50%;border:1px solid #ffd28a;transform:translate(-50%,-50%);pointer-events:none;animation:thumper 1.8s ease-out forwards}
+@keyframes thumper{0%{width:12px;height:12px;opacity:.95;box-shadow:0 0 14px #f5aa42}100%{width:220px;height:220px;opacity:0}}
+.worm-breach{position:absolute;transform:translate(-50%,-50%);pointer-events:none;width:72px;height:72px;animation:breach 2.1s ease-out forwards}
+@keyframes breach{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+.map-pin{position:absolute;z-index:2;border:1px solid #e7c48c99;color:#fff0d8;background:#120f0bd8;padding:8px 11px;font:9px var(--mono);cursor:pointer;transition:.25s;display:flex;align-items:center;gap:6px}
+.map-pin:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.map-pin:hover,.map-pin.active{background:#c7934d;color:#090907;border-color:#ffd794}
+.map-pin.active:before{background:#090907}
+.map-hud{position:absolute;left:16px;bottom:14px;z-index:2;font:9px var(--mono);letter-spacing:.14em;color:#e4c89b;background:#0a0907b8;padding:7px 11px;border:1px solid #c7a46a44;pointer-events:none}
+.map-info{padding:34px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #5c492d}
+.map-info h3{font-size:48px;font-weight:300;margin:9px 0}
+.map-info p{font-size:17px;line-height:1.55;color:var(--muted)}
+.map-stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:18px;padding-top:18px;gap:14px}
+.map-stats span{display:block;color:var(--gold);font:9px var(--mono);letter-spacing:.14em}
+.map-stats b{font-size:16px;font-weight:400}
+
+/* 06 Factions — Institutional Matrix with Geometric SVG Insignia & Power Bars */
+.factions-sec{background:linear-gradient(180deg,#090907,#11100d 55%,#090907)}
+.faction-matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.faction-card{border:1px solid #42392b;background:linear-gradient(165deg,#141310,#090907);padding:26px;cursor:pointer;transition:.3s;display:flex;flex-direction:column;gap:14px;position:relative}
+.faction-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 28px #0009}
+.faction-head{display:flex;justify-content:space-between;align-items:center}
+.faction-insignia{width:48px;height:48px}
+.faction-insignia svg{width:100%;height:100%;display:block}
+.faction-card h3{font-size:28px;font-weight:400;margin:0}
+.faction-card p{font-size:15px;color:var(--muted);line-height:1.5;margin:0}
+.power-bars{margin-top:auto;padding-top:12px;border-top:1px solid #ffffff10;display:flex;flex-direction:column;gap:8px}
+.pbar{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px;font:8px var(--mono);letter-spacing:.12em;color:#a5977f}
+.pbar-track{height:4px;background:#262119;overflow:hidden;position:relative}
+.pbar-fill{height:100%;background:linear-gradient(90deg,var(--rust),var(--gold));transition:width .7s ease}
+
+/* 07 Golden Path — Reactive Canvas & Phase Controls */
+.golden{min-height:620px;background:radial-gradient(ellipse at 50% 55%,#533e1e 0,#1b1710 30%,#090907 72%);overflow:hidden;display:flex;align-items:center}
+.branches{position:absolute!important;inset:0;width:100%;height:100%;opacity:.88;z-index:0!important;cursor:pointer}
+.golden-body{position:relative;z-index:1;max-width:650px;background:radial-gradient(ellipse at 30% 50%,#090907cc,transparent 82%);padding:16px 0}
+.golden h2{font-size:clamp(52px,8vw,100px);font-weight:300;line-height:.86;margin:20px 0}
+.golden p{font-size:19px;line-height:1.55;color:#c2b398;max-width:520px}
+.branch-controls{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.branch-out{margin-top:22px;border-left:2px solid var(--gold);padding:12px 18px;max-width:560px;color:#dbcaab;min-height:68px;background:#09090799;backdrop-filter:blur(4px);line-height:1.6}
+.branch-meta{font:9px var(--mono);letter-spacing:.14em;color:var(--blue);margin-top:10px}
+
+/* 08 Adaptations — Interactive Visual Plates */
+.adapt{background:#11100c}
+.adapt:after{background:linear-gradient(90deg,#19140f 0 25%,transparent 25% 50%,#18202122 50% 75%,transparent 75%)}
+.adapt-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#0c0b09}
+.adapt-item{padding:24px;border-right:1px solid var(--line);min-height:290px;cursor:pointer;transition:.3s;display:flex;flex-direction:column;position:relative}
+.adapt-item:last-child{border:0}
+.adapt-item:hover{background:#17140f;box-shadow:inset 0 0 30px #c7a46a14}
+.adapt-plate{height:110px;border:1px solid #ffffff12;background:#090806;margin-bottom:16px;overflow:hidden;position:relative}
+.adapt-plate svg{width:100%;height:100%;display:block}
+.adapt-item b{display:block;font-size:26px;font-weight:400;margin:10px 0 7px}
+.adapt-item p{font-size:15px;color:var(--muted);line-height:1.45;margin:0}
+.adapt-item small{color:var(--gold);font:9px var(--mono);letter-spacing:.14em}
+.adapt-more{margin-top:auto;padding-top:14px;font:9px var(--mono);letter-spacing:.14em;color:var(--blue)}
+
+/* Footer, Drawer, Search, Toast */
+.footer{padding:50px 9vw;border-top:1px solid #473c2b;color:var(--muted);display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:.12em}
+.drawer{position:fixed;z-index:10;right:0;top:0;bottom:0;width:min(540px,100%);background:#0d0c09;border-left:1px solid #725c36;padding:38px;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.7,.1,1);overflow:auto;box-shadow:-20px 0 60px #000b}
+.drawer.open{transform:none}
+.close{float:right;border:0;background:none;color:var(--gold);font-size:24px;cursor:pointer;line-height:1}
+.drawer h2{font-size:44px;font-weight:300;line-height:1.05;margin:42px 0 10px}
+.drawer .sub{font:10px var(--mono);color:var(--blue);letter-spacing:.14em;text-transform:uppercase}
+.drawer p{font-size:18px;line-height:1.58;color:#c0b398}
+.drawer h4{font:10px var(--mono);color:var(--gold);letter-spacing:.14em;margin-top:30px}
+.drawer .related{border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--muted);line-height:1.55}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.compare-col{background:#14120e;border:1px solid #3f3627;padding:16px}
+.compare-col h3{margin:10px 0 4px;font-size:24px;font-weight:400}
+.compare-col small{font:9px var(--mono);color:var(--blue);display:block;margin-bottom:10px}
+.compare-col p{font-size:14px;line-height:1.45;margin:0}
+.search-panel{position:fixed;z-index:11;inset:0;background:#070706f2;display:none;place-items:start center;padding-top:16vh;backdrop-filter:blur(6px)}
+.search-panel.open{display:grid}
+.search-box{width:min(700px,90vw)}
+.search-box input{width:100%;font-size:24px;padding:18px}
+.results{margin-top:10px;max-height:52vh;overflow:auto}
+.result{padding:14px;border-bottom:1px solid #413827;cursor:pointer}
+.result:hover{color:var(--gold);background:#c7a46a0d}
+.toast{position:fixed;z-index:12;bottom:26px;left:50%;transform:translate(-50%,20px);background:#c5a064;color:#100e09;padding:12px 18px;font:10px var(--mono);letter-spacing:.12em;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.reveal.seen{opacity:1;transform:none}
+
+@keyframes drift{to{background-position:0 300px}}
+@keyframes rise{to{transform:translate(-50%,-10px) scale(1.03);opacity:.54}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+
+@media(max-width:1080px){
+  .char-grid{grid-template-columns:repeat(3,1fr)}
+  .house-grid,.faction-matrix{grid-template-columns:repeat(2,1fr)}
+  .chapter-rail{display:none}
+}
+@media(max-width:900px){
+  .story-beat,.nexus-wrap,.prophecy-content,.planet-wrap{grid-template-columns:1fr;gap:22px}
+  .nexus-panel{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:18px}
+  .map-info{border-left:0;border-top:1px solid #5c492d}
+  .nav{display:none}
+  .menu{display:inline-flex}
+  .section{padding:92px 6vw}
+  .char-grid{grid-template-columns:repeat(2,1fr)}
+  .adapt-grid{grid-template-columns:repeat(2,1fr)}
+  .adapt-item:nth-child(2){border-right:0}
+  .adapt-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .arrakis{min-height:360px}
+}
+@media(max-width:760px){
+  .event{grid-template-columns:68px 1fr;gap:10px 14px;padding:26px 10px 26px 18px}
+  .event .event-year{grid-column:1}
+  .event>div:nth-child(2){grid-column:2}
+  .event .event-scene{width:62%;opacity:.22}
+  .event .tag{grid-column:2;grid-row:auto}
+  .event-detail{grid-column:2;grid-row:auto;max-width:96%}
+}
+@media(max-width:580px){
+  .topbar{height:58px;padding:0 5vw}
+  .tools .iconbtn:nth-child(2){display:none}
+  .hero-inner{left:7vw;top:22%}
+  .hero h2{font-size:60px}
+  .hero .desc{font-size:17px}
+  .section{padding:76px 6vw}
+  .section-head{display:block}
+  .section-intro{margin-top:18px}
+  .char-grid,.house-grid,.faction-matrix,.adapt-grid,.prop-stages,.compare-grid{grid-template-columns:1fr}
+  .adapt-item{border-right:0;border-bottom:1px solid var(--line)!important}
+  .footer{display:block;line-height:2.2}
+  .drawer{padding:26px}
+  .intro h1{font-size:76px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="spice-veil" aria-hidden="true"></div><canvas id="dust"></canvas><div class="grain"></div>
+<div class="intro" id="intro"><div class="intro-art"><div class="intro-ring"></div><div class="worm"></div></div><button class="skip" onclick="enter(true)">SKIP INTRO ↗</button><div class="intro-content"><div class="eyebrow">An Imperial Archive · Est. 10,191 A.G.</div><h1>DUNE<span>THE CHRONICLES OF ARRAKIS</span></h1><p>History is written in blood. The future is written in prophecy.</p><button class="enter" onclick="enter()">ENTER THE UNIVERSE&nbsp; →</button></div></div>
+
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-dot"></span>DUNE / ARCHIVE</a>
+  <nav class="nav" id="main-nav">
+    <a href="#timeline">Timeline</a>
+    <a href="#characters">Characters</a>
+    <a href="#houses">Houses</a>
+    <a href="#prophecies">Prophecies</a>
+    <a href="#planets">Planets</a>
+    <a href="#factions">Factions</a>
+    <a href="#golden">Golden Path</a>
+    <a href="#adaptations">Screen</a>
+  </nav>
+  <div class="tools">
+    <button class="iconbtn" onclick="openSearch()">⌕ SEARCH</button>
+    <button class="iconbtn" onclick="toggleSound()" id="sound"><span class="eq-bars"><span></span><span></span><span></span></span><span id="sound-label">DESERT SOUND</span></button>
+    <button class="iconbtn" onclick="toggleAudioPanel()">♫ TRACKS</button>
+    <button class="iconbtn menu" onclick="toggleMobileNav()">☰</button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="#timeline" onclick="toggleMobileNav(false)">01 · Master Timeline</a>
+  <a href="#characters" onclick="toggleMobileNav(false)">02 · Characters</a>
+  <a href="#houses" onclick="toggleMobileNav(false)">03 · The Great Houses</a>
+  <a href="#prophecies" onclick="toggleMobileNav(false)">04 · Prophecy Engine</a>
+  <a href="#planets" onclick="toggleMobileNav(false)">05 · Planetary Field Notes</a>
+  <a href="#factions" onclick="toggleMobileNav(false)">06 · Hidden Architecture</a>
+  <a href="#golden" onclick="toggleMobileNav(false)">07 · The Golden Path</a>
+  <a href="#adaptations" onclick="toggleMobileNav(false)">08 · Adaptations</a>
+</nav>
+
+<div class="audio-panel" id="audio-panel">
+  <div class="audio-head"><h3>Desert sound archive</h3><button class="close" onclick="toggleAudioPanel()" style="font-size:18px">×</button></div>
+  <button class="track-choice active" data-track="0" onclick="playTrack(0)"><span>01 · ARABIC MELODIES / DESERT TRAVEL</span></button>
+  <button class="track-choice" data-track="1" onclick="playTrack(1)"><span>02 · THE SAND SURFERS</span></button>
+  <button class="track-choice" data-track="2" onclick="playTrack(2)"><span>03 · DUNE LEGACY</span></button>
+  <div class="audio-row"><span>VOLUME</span><input type="range" min="0" max="100" value="72" oninput="setTrackVolume(this.value)"></div>
+  <div class="audio-row"><span id="track-status">READY WHEN YOU ARE</span><button class="outline" style="padding:6px 10px;font-size:9px" onclick="toggleSound()">PLAY / PAUSE</button></div>
+</div>
+
+<aside class="chapter-rail" aria-label="Chapter progress">
+  <a class="rail-dot active" href="#home"><span>Arrakis</span><i></i></a>
+  <a class="rail-dot" href="#timeline"><span>01 Timeline</span><i></i></a>
+  <a class="rail-dot" href="#characters"><span>02 Characters</span><i></i></a>
+  <a class="rail-dot" href="#houses"><span>03 Houses</span><i></i></a>
+  <a class="rail-dot" href="#prophecies"><span>04 Prophecies</span><i></i></a>
+  <a class="rail-dot" href="#planets"><span>05 Planets</span><i></i></a>
+  <a class="rail-dot" href="#factions"><span>06 Factions</span><i></i></a>
+  <a class="rail-dot" href="#golden"><span>07 Golden Path</span><i></i></a>
+  <a class="rail-dot" href="#adaptations"><span>08 Screen</span><i></i></a>
+</aside>
+
+<main>
+<section class="hero" id="home">
+  <svg class="hero-scene" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="duneglow" x2="0" y2="1"><stop stop-color="#f0c37c" stop-opacity=".5"/><stop offset="1" stop-color="#301a10" stop-opacity="0"/></linearGradient>
+      <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#f1bd74" stop-opacity=".22"/><stop offset="1" stop-color="#21150e" stop-opacity="0"/></linearGradient>
+      <radialGradient id="twinmoon"><stop stop-color="#e5d7be" stop-opacity=".38"/><stop offset="1" stop-color="#e5d7be" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g class="layer" data-depth=".08">
+      <circle cx="1060" cy="290" r="165" fill="#e6a95e" opacity=".08"/>
+      <circle cx="1060" cy="290" r="74" fill="#f0bd76" opacity=".17"/>
+      <circle cx="1060" cy="290" r="115" fill="none" stroke="#c7a46a" stroke-opacity=".14" stroke-dasharray="3 7"/>
+      <circle cx="885" cy="182" r="24" fill="url(#twinmoon)"/>
+      <circle cx="885" cy="182" r="14" fill="none" stroke="#d8c6a6" stroke-opacity=".18"/>
+      <path d="M0 560 Q260 450 500 535 T980 500 T1500 510 L1500 900 0 900Z" fill="url(#haze)"/>
+    </g>
+    <g class="layer" data-depth=".20">
+      <path d="M0 750 Q180 560 370 582 Q530 585 710 420 Q780 360 843 435 Q910 484 1050 565 Q1250 670 1490 750 L1490 920 0 920Z" fill="url(#duneglow)" stroke="#d5a663" stroke-opacity=".12"/>
+      <path class="worm-ridge" d="M640 476 Q701 389 771 387 Q830 388 865 445"/>
+      <path class="worm-ridge" d="M0 790 Q280 676 474 708 T902 665 T1480 758"/>
+    </g>
+    <g class="layer" data-depth=".34">
+      <path d="M0 770 Q330 672 580 747 T1010 695 Q1190 675 1450 794 L1450 930 0 930Z" fill="#24170f" opacity=".82"/>
+      <path d="M0 798 Q250 707 460 765 T900 732 T1450 820" fill="none" stroke="#e2b675" stroke-opacity=".16" stroke-width="1"/>
+      <g transform="translate(1120 408) scale(.75)" class="silhouette" opacity=".76">
+        <path d="M0 18 L52 8 82 14 128 6 143 15 93 23 80 41 72 41 74 23 48 24 30 34 22 31 31 22 0 23Z"/>
+        <path d="M56 10 L25 -12 22 -9 44 13 M85 13 L116 -11 119 -8 99 16" fill="none" stroke="#c89858" stroke-opacity=".3" stroke-width="2"/>
+      </g>
+      <g fill="#d79a42" opacity=".46">
+        <circle class="spice-glow" cx="294" cy="710" r="2.2"/><circle class="spice-glow" cx="320" cy="736" r="1.8"/><circle class="spice-glow" cx="351" cy="720" r="2.3"/><circle class="spice-glow" cx="376" cy="749" r="1.6"/><circle class="spice-glow" cx="410" cy="727" r="2"/><circle class="spice-glow" cx="450" cy="755" r="1.7"/>
+      </g>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <div class="eyebrow">The Known Universe · A Living Archive</div>
+    <h2>THE SPICE<br><em>MUST FLOW.</em></h2>
+    <div class="desc">Across millennia, bloodlines rise, empires fracture, and a desert world reshapes the destiny of humankind.</div>
+    <div class="hero-actions"><a class="enter" href="#timeline">BEGIN EXPLORATION →</a><button class="outline" onclick="randomDiscovery()">RANDOM DISCOVERY ⊹</button></div>
+  </div>
+  <div class="hero-bottom"><span class="scroll">↓ &nbsp; DESCEND INTO THE ARCHIVE</span><span class="hero-index">ARRAKIS · 10191 A.G.</span></div>
+</section>
+
+<section class="section timeline" id="timeline">
+  <span class="scene-label">THE SANDS REMEMBER</span>
+  <div class="section-head reveal"><div><div class="kicker">01 / The flow of time</div><h2 class="title">Master Timeline</h2></div><div class="section-intro">A chronology shaped by uncertainty. Dates marked approximate follow the broad book chronology; adaptations may diverge.</div></div>
+  <div class="filterbar" id="filters"></div>
+  <div id="timeline-list"></div>
+  <div class="chapter-mark">ARCHIVIST’S NOTE · <b>Dates are a map, not the territory.</b> Some years remain uncertain; follow the source notes inside each event.</div>
+</section>
+
+<section class="section character" id="characters">
+  <div class="section-head reveal"><div><div class="kicker">02 / People &amp; bloodlines</div><h2 class="title">Those who shape history</h2></div><div class="section-intro">Follow a life through its choices, loyalties and consequences. Filter by allegiance, select any name, or compare two figures side by side.</div></div>
+  <div class="char-tools">
+    <input id="char-search" placeholder="Find a character…" oninput="renderChars()">
+    <button class="outline" id="compare-btn" onclick="toggleCompareMode()">COMPARE TWO</button>
+    <button class="outline" onclick="compareRandomPair()">RANDOM PAIR ⊹</button>
+    <div class="char-filters" id="char-filters"></div>
+  </div>
+  <div class="compare-banner" id="compare-banner">
+    <span id="compare-status">COMPARE MODE ACTIVE · SELECT 2 CHARACTER CARDS</span>
+    <button class="outline" style="padding:7px 12px;font-size:9px" onclick="toggleCompareMode(false)">CANCEL</button>
+  </div>
+  <div class="char-grid" id="char-grid"></div>
+  <div class="chapter-mark">CHARACTER THREADS · <b>One choice can outlive an empire.</b> Open a name to trace training, loyalties and consequences.</div>
+</section>
+
+<section class="section houses-sec" id="houses">
+  <div class="section-head reveal"><div><div class="kicker">03 / Imperial politics</div><h2 class="title">The Great Houses</h2></div><div class="section-intro">Explore the Imperial Nexus below or select a House crest to trace homeworlds, alliances and betrayals.</div></div>
+  <div class="story-beat"><blockquote>“A House is a memory<br>armed with an army.”</blockquote><p>The Atreides and Harkonnens are bound by more than rivalry: the Emperor’s fear of popular loyalty, the spice economy, and a transfer of stewardship designed to look like favor. Select any House on the nexus or grid to trace the political fault lines.</p></div>
+  <div class="nexus-wrap">
+    <svg class="nexus-svg" viewBox="0 0 560 300" id="nexus-svg" aria-label="Imperial alliance and rivalry nexus"></svg>
+    <div class="nexus-panel" id="nexus-panel">
+      <div class="kicker">Imperial Nexus · Power Graph</div>
+      <h3>Select a House node</h3>
+      <p>Click any node in the political nexus to illuminate rivalries, spice-economy dependencies, and secret alliances across the Landsraad.</p>
+      <div class="nexus-legend">
+        <span><i style="background:#b95d36"></i>BLOOD FEUD</span>
+        <span><i style="background:#7bc0cc"></i>ALLIANCE / PACT</span>
+        <span><i style="background:#c7a46a"></i>IMPERIAL LEVERAGE</span>
+      </div>
+    </div>
+  </div>
+  <div class="house-grid" id="house-grid"></div>
+</section>
+
+<section class="section prophecy" id="prophecies">
+  <span class="scene-label">SPICE OPENS THE INNER EYE</span>
+  <div class="section-head reveal"><div><div class="kicker">04 / Belief &amp; design</div><h2 class="title">The prophecy engine</h2></div><div class="section-intro">A faith can be planted, a destiny engineered. Explore how Bene Gesserit preparation, Fremen belief and prescient vision collide.</div></div>
+  <div class="story-beat"><blockquote>The seed of belief<br>can become a destiny.</blockquote><p>The Sisterhood’s Missionaria Protectiva placed survival stories among vulnerable populations. On Arrakis, generations of belief meet Jessica’s knowledge, Paul’s prescience and the Fremen’s own political hopes. Select any node in the engine to trace its textual origin and consequence.</p></div>
+  <div class="prophecy-content">
+    <div class="astrolabe-box">
+      <svg class="astrolabe-svg" viewBox="0 0 400 400" id="astrolabe-svg" aria-label="Prophecy engine diagram"></svg>
+      <blockquote class="quote-mini">“Fear is the mind-killer.”<span>— LITANY AGAINST FEAR · BENE GESSERIT FOCUS</span></blockquote>
+    </div>
+    <div class="prop-engine">
+      <div class="prop-list" id="prop-list"></div>
+      <div class="prop-readout" id="prop-readout"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section planet" id="planets">
+  <div class="section-head reveal"><div><div class="kicker">05 / Worlds of the Imperium</div><h2 class="title">Planetary field notes</h2></div><div class="section-intro">A universe connected by distance, spice and the fragile routes of the Guild. Click the desert surface to send seismic thumper pulses.</div></div>
+  <div class="story-beat"><blockquote>A world is not a backdrop.<br>It is a participant.</blockquote><p>On Arrakis, water discipline shapes custom, spice connects ecology to interstellar travel, and every step across open sand carries risk. Switch eras to preview Leto II’s planetary transformation or deploy a thumper to test wormsign across the erg.</p></div>
+  <div class="planet-controls">
+    <div class="filterbar" style="margin:0">
+      <button class="filter active" id="era-desert" onclick="setArrakisEra('desert')">10,191 A.G. · DESERT ARRAKIS</button>
+      <button class="filter" id="era-green" onclick="setArrakisEra('green')">13,728 A.G. · LETO II’S TRANSFORMATION</button>
+    </div>
+    <button class="outline" style="padding:9px 14px;font-size:9px" onclick="deployThumper()">◎ DEPLOY THUMPER · WORMSIGN</button>
+  </div>
+  <div class="planet-wrap">
+    <div class="arrakis" id="arrakis-map" onclick="mapPulse(event)">
+      <svg class="arrakis-topo" viewBox="0 0 700 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="spiceBlow"><stop stop-color="#f2b85e" stop-opacity=".42"/><stop offset="1" stop-color="#f2b85e" stop-opacity="0"/></radialGradient>
+          <radialGradient id="arrakisSun"><stop stop-color="#ffe1a8" stop-opacity=".55"/><stop offset="1" stop-color="#e4ad69" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="530" cy="110" r="88" fill="url(#arrakisSun)"/>
+        <circle cx="530" cy="110" r="34" fill="#f7ce8e" opacity=".32"/>
+        <!-- Polar & Shield Wall topography -->
+        <path class="topo-sand" d="M40 85 Q180 42 320 92 T620 75" fill="none" stroke="#e5b877" stroke-opacity=".22"/>
+        <path class="topo-sand" d="M0 155 Q190 105 360 165 T700 140" fill="none" stroke="#e5b877" stroke-opacity=".18"/>
+        <path class="topo-sand" d="M0 245 Q170 205 390 255 T700 225" fill="none" stroke="#e5b877" stroke-opacity=".18"/>
+        <path class="topo-sand" d="M0 335 Q210 295 430 345 T700 320" fill="none" stroke="#e5b877" stroke-opacity=".24"/>
+        <!-- Shield Wall ridge -->
+        <path d="M410 145 L465 112 L525 135 L580 96 L645 148 L675 178 L420 185Z" fill="#2a1d14" stroke="#d5a663" stroke-opacity=".35" opacity=".75"/>
+        <!-- Spice blow zones -->
+        <ellipse class="spice-zone" cx="210" cy="340" rx="95" ry="42" fill="url(#spiceBlow)"/>
+        <ellipse class="spice-zone" cx="445" cy="295" rx="68" ry="30" fill="url(#spiceBlow)"/>
+        <!-- Green Era Qanats / Water veins -->
+        <g class="water-vein" fill="none" stroke="#7bc0cc" stroke-width="1.6" stroke-opacity=".75">
+          <path d="M90 105 Q210 175 310 250 T510 385"/>
+          <path d="M480 145 Q410 215 340 255 T185 370"/>
+          <circle cx="325" cy="248" r="22" fill="#4f8b9228"/>
+        </g>
+        <!-- Latitude / telemetry grid -->
+        <g stroke="#e7dcc6" stroke-opacity=".07" stroke-dasharray="3 6">
+          <line x1="0" y1="230" x2="700" y2="230"/><line x1="350" y1="0" x2="350" y2="460"/>
+          <circle cx="350" cy="230" r="140" fill="none"/>
+        </g>
+      </svg>
+      <button class="map-pin active" style="top:23%;left:13%" onclick="event.stopPropagation();selectLocation(0)">ARRAKEEN</button>
+      <button class="map-pin" style="top:54%;left:52%" onclick="event.stopPropagation();selectLocation(1)">SIETCH TABR</button>
+      <button class="map-pin" style="top:72%;left:21%" onclick="event.stopPropagation();selectLocation(2)">DEEP DESERT</button>
+      <button class="map-pin" style="top:34%;left:72%" onclick="event.stopPropagation();selectLocation(3)">SHIELD WALL</button>
+      <div class="map-hud" id="map-hud">SURFACE SCAN · CLICK SAND FOR SEISMIC PULSE</div>
+    </div>
+    <div class="map-info" id="map-info"></div>
+  </div>
+</section>
+
+<section class="section factions-sec" id="factions">
+  <div class="section-head reveal"><div><div class="kicker">06 / Institutions &amp; orders</div><h2 class="title">The hidden architecture</h2></div><div class="section-intro">Six pillars sustain—and contest—the Known Universe. Inspect each institution’s leverage across spice, secrecy, and statecraft.</div></div>
+  <div class="faction-matrix" id="faction-grid"></div>
+</section>
+
+<section class="section golden" id="golden">
+  <span class="scene-label">THE PATH BRANCHES BEYOND SIGHT</span>
+  <canvas class="branches" id="branches" onclick="cycleBranch()"></canvas>
+  <div class="golden-body">
+    <div class="kicker">07 / The tyrant’s design</div>
+    <h2>The Golden<br>Path</h2>
+    <p>Leto II’s prescient vision sought to force humanity beyond dependence on a single ruler, a single world, or even prescience itself. Select a phase to watch the future-lines converge, shatter, and escape sight.</p>
+    <div class="branch-controls">
+      <button class="outline active" id="b-btn-0" onclick="showBranch(0)">01 · THE TYRANT</button>
+      <button class="outline" id="b-btn-1" onclick="showBranch(1)">02 · THE SCATTERING</button>
+      <button class="outline" id="b-btn-2" onclick="showBranch(2)">03 · HUMANITY UNBOUND</button>
+    </div>
+    <div class="branch-out" id="branch-out"></div>
+    <div class="branch-meta" id="branch-meta">MODEL PHASE 01 / 03 · CLICK CANVAS OR BUTTONS TO SHIFT PRESCIENT SIGHT</div>
+  </div>
+</section>
+
+<section class="section adapt" id="adaptations">
+  <div class="section-head reveal"><div><div class="kicker">08 / Screen histories</div><h2 class="title">Adaptations &amp; continuities</h2></div><div class="section-intro">Each adaptation is its own interpretive lens. Select any continuity plate to inspect what it emphasizes and where it diverges.</div></div>
+  <div class="story-beat"><blockquote>Every retelling chooses<br>what history remembers.</blockquote><p>Books and screen works share names and turning points, but they are not interchangeable records. Compare each adaptation on its own terms: what it emphasizes, compresses, and leaves for another version to tell.</p></div>
+  <div class="adapt-grid" id="adapt-grid"></div>
+</section>
+</main>
+
+<footer class="footer"><span>DUNE / THE CHRONICLES OF ARRAKIS</span><span>LORE SUMMARIES · NO LONG EXCERPTS · CONTINUITY LABELED</span><span>THE SPICE MUST FLOW</span></footer>
+
+<aside class="drawer" id="drawer"><button class="close" onclick="closeDrawer()">×</button><div id="drawer-body"></div></aside>
+<div class="search-panel" id="search-panel" onclick="if(event.target===this)closeSearch()"><div class="search-box"><button class="close" onclick="closeSearch()">×</button><div class="kicker">Search the archives</div><input id="search-input" placeholder="Character, event, place, prophecy…" oninput="doSearch()"><div class="results" id="results"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const events=[
+{era:'BEFORE THE IMPERIUM',year:'~200 B.G.',title:'The Butlerian Jihad',tag:'BOOK CANON',filter:'Books',desc:'Humanity’s revolt against thinking machines reshapes civilization.',detail:'A defining conflict in the distant past. Its anti-machine prohibitions become a lasting foundation of Imperial society. Later expanded-universe novels give the Jihad a detailed chronology that differs in emphasis from Frank Herbert’s original books.',people:'Humanity · Machine worlds',place:'Old Empire',source:'Frank Herbert novels; expanded-universe chronology differs.'},
+{era:'THE IMPERIAL AGE',year:'Unfixed',title:'The Imperium takes shape',tag:'BOOK CANON',filter:'Books',desc:'The Great Convention, Landsraad and Imperial order establish a balance of power.',detail:'The Padishah Emperor, Great Houses and Guild form a political order held together by mutual dependence. Exact formation dates are not established consistently in the original novels.',people:'House Corrino · Landsraad · Spacing Guild',place:'The Known Universe',source:'Frank Herbert novels.'},
+{era:'THE IMPERIAL AGE',year:'Generations',title:'The Sisterhood’s long design',tag:'BOOK CANON',filter:'Books',desc:'The Bene Gesserit pursue influence through training, politics and selective breeding.',detail:'Reverend Mothers cultivate political access and inherited memory. Their breeding program seeks a human with extraordinary prescient and ancestral capacities: the Kwisatz Haderach.',people:'Bene Gesserit',place:'Wallach IX · Imperial worlds',source:'Frank Herbert novels.'},
+{era:'THE IMPERIAL AGE',year:'Before 10,191',title:'The Fremen endure',tag:'BOOK CANON',filter:'Books',desc:'A people shaped by exile, survival and the harsh ecology of Arrakis.',detail:'The Fremen preserve a culture of mutual obligation and water discipline. Their origins reach back through the migrations of the Zensunni; exact stages are elaborated differently across continuities.',people:'Fremen · Zensunni',place:'Arrakis',source:'Frank Herbert novels; expanded materials add detail.'},
+{era:'THE ARRAKEEN CRISIS',year:'10,191 A.G.',title:'Harvesters race the open desert',tag:'BOOK CANON',filter:'Books',desc:'Spice crews work against the tremors that can summon a maker.',detail:'A harvester is deployed to a spice blow under the watch of carryalls and spotters. The work is always provisional: the desert can reclaim machinery and crew in moments.',people:'Spice crews · Fremen watchers',place:'Open erg, Arrakis',source:'Dune (1965).'},
+{era:'THE ARRAKEEN CRISIS',year:'10,191 A.G.',title:'A maker takes the harvester',tag:'BOOK CANON',filter:'Books',desc:'A sandworm rises beneath a spice crawler; rescue becomes a race against time.',detail:'The vibration of machinery draws a maker. The carryall is delayed, so Duke Leto’s party and their ornithopter attempt to draw the crew out before the harvester is swallowed. This encounter reveals both the danger of extraction and the limits of offworld control.',people:'Paul · Leto · Jessica · spice crew',place:'The open desert',source:'Dune (1965).'},
+{era:'THE ARRAKEEN CRISIS',year:'10,191 A.G.',title:'The desert crossing',tag:'BOOK CANON',filter:'Books',desc:'An ornithopter is forced down; survival depends on reading the land.',detail:'Paul and Jessica escape into the open desert. Their knowledge and training are tested by heat, exposure and the need to avoid attracting a maker.',people:'Paul · Jessica',place:'Deep desert, Arrakis',source:'Dune (1965).'},
+{era:'THE ARRAKEEN CRISIS',year:'10,191 A.G.',title:'House Atreides arrives',tag:'BOOK CANON',filter:'Books',desc:'Duke Leto accepts stewardship of Arrakis, setting a trap in motion.',detail:'The Emperor transfers the fief from House Harkonnen to House Atreides. Leto recognizes the danger but sees an opening to build an alliance with the Fremen.',people:'Leto · Paul · Jessica · Duncan · Gurney',place:'Arrakis',source:'Dune (1965).'},
+{era:'THE ARRAKEEN CRISIS',year:'10,191 A.G.',title:'The fall of House Atreides',tag:'BOOK CANON',filter:'Books',desc:'The Harkonnen assault destroys the Atreides position in Arrakeen.',detail:'With Sardaukar support concealed behind Harkonnen uniforms, the attack overwhelms the defenders. Paul and Jessica escape into the desert; Leto is captured.',people:'Paul · Jessica · Leto · Baron Harkonnen',place:'Arrakeen',source:'Dune (1965).'},
+{era:'THE ARRAKEEN CRISIS',year:'10,191 A.G.',title:'Paul joins the Fremen',tag:'BOOK CANON',filter:'Books',desc:'In the desert, Paul and Jessica are accepted into Stilgar’s sietch.',detail:'Paul adopts the name Muad’Dib and learns Fremen ways. His prescience, training and the planted Missionaria Protectiva beliefs converge in ways neither the Sisterhood nor Paul fully controls.',people:'Paul · Jessica · Chani · Stilgar',place:'Sietch Tabr',source:'Dune (1965).'},
+{era:'THE JIHAD',year:'10,193 A.G.',title:'The Fremen revolution',tag:'BOOK CANON',filter:'Books',desc:'Muad’Dib’s forces seize control of Arrakis and force an Imperial reckoning.',detail:'The Fremen exploit their knowledge of the planet and the strategic importance of spice. Paul’s victory makes him Emperor, yet the religious war he foresaw spreads beyond his control.',people:'Paul · Chani · Stilgar · Irulan',place:'Arrakis · Kaitain',source:'Dune (1965); dating varies among reference chronologies.'},
+{era:'AFTER MUAD’DIB',year:'12 years later',title:'Dune Messiah',tag:'BOOK CANON',filter:'Books',desc:'Paul confronts the cost of the empire and jihad built in his name.',detail:'Political conspiracies close around Paul and Chani. The novel examines the limits of prescience and the terrible momentum of charismatic rule.',people:'Paul · Chani · Irulan · Alia · Scytale',place:'Arrakis',source:'Dune Messiah (1969).'},
+{era:'THE GOD EMPEROR',year:'3,500 years later',title:'The reign of Leto II',tag:'BOOK CANON',filter:'Books',desc:'The God Emperor rules through transformation and enforced stability.',detail:'Leto II’s tyranny is presented as an attempt to secure humanity’s long-term survival. His Golden Path is a future-oriented plan, understood through the consequences of his rule.',people:'Leto II · Siona · Duncan Idaho',place:'Arrakis (transformed)',source:'God Emperor of Dune (1981).'},
+{era:'AFTER THE TYRANT',year:'Millennia later',title:'The Scattering',tag:'BOOK CANON',filter:'Books',desc:'Humanity expands far beyond the old Imperium after Leto II’s death.',detail:'The scattering of people across the universe helps prevent humanity from being contained again. Later novels explore the return of groups and technologies from beyond the old empire.',people:'Siona’s descendants · Honored Matres',place:'The far reaches',source:'Heretics of Dune (1984); Chapterhouse: Dune (1985).'},
+{era:'SCREEN CONTINUITIES',year:'2021 / 2024',title:'Villeneuve’s Dune',tag:'FILM',filter:'Films',desc:'A two-part screen adaptation follows Paul’s arrival and Fremen transformation.',detail:'Denis Villeneuve’s films adapt the first novel with deliberate changes in emphasis, characterization and chronology. Film story details should not be treated as a separate historical record for the novels.',people:'Paul · Jessica · Chani · Stilgar',place:'Arrakis',source:'Dune (2021); Dune: Part Two (2024).'}
+];
+
+const chars=[
+{name:'Paul Atreides',sub:'House Atreides · Muad’Dib',desc:'Heir, prophet and Emperor whose victory unleashes a jihad.',faction:'ATREIDES',skills:'Prescience · Bene Gesserit training · Mentat education',motif:'hawk_eye'},
+{name:'Lady Jessica',sub:'Bene Gesserit · House Atreides',desc:'A Reverend Mother whose choice to bear a son changes the Sisterhood’s design.',faction:'ATREIDES',skills:'The Voice · Prana-bindu training · Ancestral memory',motif:'veil'},
+{name:'Chani',sub:'Fremen · Sietch Tabr',desc:'A skilled Fremen fighter and Paul’s partner, grounded in her people’s future.',faction:'FREMEN',skills:'Desert survival · Crysknife combat · Ecological lore',motif:'crescent'},
+{name:'Duke Leto Atreides',sub:'House Atreides',desc:'A leader whose honor and strategic judgment win loyalty and draw Imperial fear.',faction:'ATREIDES',skills:'Political leadership · Naval command · Loyalty',motif:'crown_hawk'},
+{name:'Baron Vladimir Harkonnen',sub:'House Harkonnen',desc:'A ruthless dynast whose schemes aim to restore Harkonnen power.',faction:'HARKONNEN',skills:'Political manipulation · Suspensors · Economic leverage',motif:'iron_mask'},
+{name:'Feyd-Rautha',sub:'House Harkonnen',desc:'The Baron’s favored heir, cultivated as a weapon and political asset.',faction:'HARKONNEN',skills:'Arena combat · Poison blades · Court politics',motif:'blades'},
+{name:'Stilgar',sub:'Fremen · Sietch Tabr',desc:'Naib who weighs the survival of his people against belief in Muad’Dib.',faction:'FREMEN',skills:'Sietch leadership · Sandrider mastery · Desert combat',motif:'stillsuit'},
+{name:'Duncan Idaho',sub:'House Atreides',desc:'A swordmaster and loyal agent whose later returns test identity and memory.',faction:'ATREIDES',skills:'Ginaz swordsmanship · Diplomacy · Ghola awakening',motif:'twin_swords'},
+{name:'Gurney Halleck',sub:'House Atreides',desc:'A survivor, musician and fighter bound to the Atreides cause.',faction:'ATREIDES',skills:'Baliset · Guerrilla command · Shield combat',motif:'baliset'},
+{name:'Thufir Hawat',sub:'House Atreides · Mentat',desc:'A Mentat master strategist forced into the Baron’s service.',faction:'ATREIDES',skills:'Mentat computation · Counter-espionage',motif:'mentat'},
+{name:'Princess Irulan',sub:'House Corrino · Bene Gesserit',desc:'Historian and political bride whose writing frames parts of Paul’s reign.',faction:'IMPERIAL',skills:'Imperial chronicles · Bene Gesserit training',motif:'chronicle'},
+{name:'Alia Atreides',sub:'House Atreides',desc:'Paul’s sister, born with ancestral memory and burdened by dangerous prescience.',faction:'ATREIDES',skills:'Pre-born awareness · Crysknife · Regency',motif:'sun_eye'},
+{name:'Leto II',sub:'House Atreides',desc:'The God Emperor whose Golden Path aims to preserve humanity through transformation.',faction:'ATREIDES',skills:'Deep prescience · Sandtrout symbiosis · Ancestral memory',motif:'sandworm_crown'},
+{name:'Ghanima Atreides',sub:'House Atreides',desc:'Leto II’s twin, navigating inherited memory and political survival.',faction:'ATREIDES',skills:'Ancestral memory · Bene Gesserit training',motif:'twin_gem'},
+{name:'Siona Atreides',sub:'House Atreides',desc:'A rebel whose genetic inheritance becomes central to Leto II’s plan.',faction:'FREMEN',skills:'Prescient invisibility · Stealth · Resistance',motif:'orbit_break'}
+];
+
+const factionTheme={
+  ATREIDES:{accent:'#c7a46a',glow:'#547b602e',label:'ATREIDES'},
+  HARKONNEN:{accent:'#b95d36',glow:'#9a3c2d30',label:'HARKONNEN'},
+  FREMEN:{accent:'#7bc0cc',glow:'#7bc0cc29',label:'FREMEN'},
+  IMPERIAL:{accent:'#d9bc82',glow:'#c7a46a26',label:'IMPERIAL'}
+};
+
+const houses=[
+{name:'ATREIDES',worlds:'Caladan · later Arrakis',desc:'A reputation for honor, disciplined governance and unusual loyalty. Their transfer to Arrakis becomes the pivot of an Imperial conspiracy.',extra:'Allies: Fremen · Rival: Harkonnen',accent:'#c7a46a',glow:'#547b602b',crest:'hawk',x:135,y:85},
+{name:'HARKONNEN',worlds:'Giedi Prime',desc:'A wealthy and brutal House that rules through fear and extraction. Its rivalry with Atreides spans generations.',extra:'Rival: Atreides · Imperial ties',accent:'#b95d36',glow:'#9a3c2d2e',crest:'ram',x:425,y:85},
+{name:'CORRINO',worlds:'Kaitain · Salusa Secundus',desc:'The Imperial dynasty balances Landsraad power with Sardaukar force, until the spice crisis makes its authority vulnerable.',extra:'Sardaukar · Landsraad',accent:'#e0c285',glow:'#c7a46a2c',crest:'lion',x:280,y:152},
+{name:'RICHESE',worlds:'Richese',desc:'Known for technical craft and rivalry with Ix in fields of engineering and machine production.',extra:'Rival: Ix · Technical craft',accent:'#8db5bc',glow:'#8db5bc24',crest:'gear',x:115,y:225},
+{name:'VERNIUS',worlds:'Ix',desc:'A House associated with Ix, a world renowned for advanced technology and political entanglement.',extra:'Ixian technology · Rival: Richese',accent:'#7bc0cc',glow:'#7bc0cc28',crest:'helix',x:280,y:248},
+{name:'ECAZ',worlds:'Ecaz',desc:'A Great House of the Landsraad with influence in art, diplomacy and courtly politics.',extra:'Landsraad · Diplomatic ally',accent:'#8a7ca3',glow:'#8a7ca328',crest:'lotus',x:445,y:225}
+];
+
+const nexusEdges=[
+  {from:0,to:1,type:'feud',color:'#b95d36',label:'Ancient blood feud (Kanly)'},
+  {from:0,to:2,type:'tension',color:'#c7a46a',label:'Imperial suspicion & Arrakis trap'},
+  {from:1,to:2,type:'pact',color:'#c7a46a',label:'Covert Sardaukar conspiracy'},
+  {from:0,to:5,type:'ally',color:'#7bc0cc',label:'Landsraad diplomatic alignment'},
+  {from:3,to:4,type:'feud',color:'#b95d36',label:'Technological monopoly rivalry'},
+  {from:2,to:4,type:'pact',color:'#7bc0cc',label:'Imperial Guild-Ixian contracts'}
+];
+
+const prophecies=[
+{title:'Missionaria Protectiva',origin:'Bene Gesserit preparation',summary:'Belief planted as survival infrastructure',note:'Interpretation varies by world',seed:'Planted centuries prior by Bene Gesserit Missionaries',catalyst:'Jessica & Paul activate Fremen survival idioms',outcome:'Protection for Sisterhood adepts turns into messianic momentum'},
+{title:'Lisan al-Gaib',origin:'Fremen expectation',summary:'Outsider prophet and ecological liberator',note:'Paul becomes its focus; beliefs are shaped',seed:'Voice from the Outer World folklore across sietches',catalyst:'Paul passes desert trials and rides Shai-Hulud',outcome:'Ecological dream fuses with interstellar jihad'},
+{title:'Kwisatz Haderach',origin:'Bene Gesserit breeding program',summary:'A male who can access ancestral memory across time',note:'Paul arrives generations early',seed:'Ninety generations of selective bloodline planning',catalyst:'Jessica defies the Sisterhood out of love for Leto',outcome:'Uncontrolled prescience shatters Bene Gesserit monopoly'},
+{title:'Prescience',origin:'Spice and exceptional perception',summary:'Sight into possible futures',note:'Vision narrows choices and carries limits',seed:'Melange saturation + genetic awareness',catalyst:'Water of Life transmutation awakens full sight',outcome:'Seeing every path turns the prophet into a prisoner of vision'},
+{title:'The Golden Path',origin:'Leto II’s prescient plan',summary:'Humanity beyond predictable extinction',note:'Canon plan; its wider implications invite interpretation',seed:'Kralizec — foreseen stagnation & total human extinction',catalyst:'Leto II embraces the sandtrout skin for 3,500 years',outcome:'Siona-gene immunity + Scattering frees humanity from prophecy'}
+];
+
+const factions=[
+{name:'Bene Gesserit',desc:'A sisterhood of political observers, trained adepts and Reverend Mothers; they work through education, bloodlines and long planning.',tags:'Influence · memory · design',sigil:'bg',stats:[['SPICE RELIANCE',64],['POLITICAL REACH',94],['SECRECY',96]]},
+{name:'Fremen',desc:'The people of Arrakis, organized through sietches and shaped by water discipline, kinship and desert survival.',tags:'Survival · ecology · faith',sigil:'fremen',stats:[['SPICE RELIANCE',82],['DESERT MASTERY',98],['SECRECY',84]]},
+{name:'Spacing Guild',desc:'The Guild’s navigators use spice to guide interstellar travel, making transport central to Imperial power.',tags:'Navigation · monopoly · spice',sigil:'guild',stats:[['SPICE RELIANCE',100],['TRANSPORT MONOPOLY',99],['SECRECY',88]]},
+{name:'Mentats',desc:'Human calculation specialists trained to perform analytical work once delegated to computers.',tags:'Reason · strategy · memory',sigil:'mentat',stats:[['SPICE / SAPHO',58],['ANALYTICAL POWER',95],['SECRECY',62]]},
+{name:'Sardaukar',desc:'Imperial troops raised under harsh conditions on Salusa Secundus and feared across the Great Houses.',tags:'Military force · Corrino',sigil:'sardaukar',stats:[['SPICE RELIANCE',35],['SHOCK FORCE',92],['SECRECY',70]]},
+{name:'CHOAM & Landsraad',desc:'Commercial authority and the assembly of Great Houses form the economic and political machinery of the Imperium.',tags:'Commerce · governance',sigil:'choam',stats:[['SPICE RELIANCE',95],['ECONOMIC CONTROL',96],['SECRECY',40]]}
+];
+
+const adapt=[
+{tag:'BOOKS · PRIMARY',title:'Frank Herbert novels',desc:'The original six-novel arc, from Dune through Chapterhouse. The main reference continuity for this archive.',motif:'books',detail:'Spanning Dune (1965) through Chapterhouse: Dune (1985), Herbert’s novels foreground ecological systems, the danger of charismatic leaders, and millennia-scale evolutionary survival.'},
+{tag:'FILM · 1984',title:'Dune (Lynch)',desc:'David Lynch’s film adaptation compresses the first novel and diverges in tone and resolution.',motif:'lynch',detail:'Known for baroque industrial design, whispered internal monologues, and sonic weaponry ("weirding modules") replacing Fremen martial arts; concludes with miraculous rain on Arrakis.'},
+{tag:'FILM · 2021 / 2024',title:'Dune · Part Two',desc:'Denis Villeneuve’s adaptation of the first novel in two films. A third film has been publicly discussed; dates and details can change.',motif:'villeneuve',detail:'Emphasizes monumental brutalist scale, Lady Jessica’s active role in Southern Fremen prophecy, and Chani’s skeptical divergence at the close of Paul’s ascension.'},
+{tag:'TELEVISION',title:'Dune: Prophecy',desc:'A screen prequel set in a distinct adaptation continuity, centered on the origins of the Sisterhood.',motif:'prophecy_tv',detail:'Set millennia before Paul Atreides, exploring the early formation of the Bene Gesserit political network and Great House court intrigue in a separate television continuity.'}
+];
+
+const arrakisLocations=[
+{name:'Arrakeen',kicker:'Imperial Capital · Northern Shield',desc:'The principal seat of offworld administration on Arrakis—fortified behind rock walls yet constantly besieged by windblown grit and political intrigue.',stats:[['CLIMATE','Hyper-arid basin'],['CONTROL','Atreides / Harkonnen / Imperial'],['THREAT','Assassination & orbital siege'],['WATER','Import & windtraps']],greenDesc:'Later rebuilt as Festival City beside the Idaho River, surrounded by verdant plains where ancient desert walls became museum relics.'},
+{name:'Sietch Tabr',kicker:'Fremen Stronghold · Northern Erg',desc:'Stilgar’s sietch carved deep inside rock formations—concealed by moisture seals, wind-traps, and millennia of communal water discipline.',stats:[['POPULATION','~10,000 Fremen'],['RESERVOIR','Millions of decaliters'],['LEADER','Naib Stilgar'],['CUSTOM','Water-debt & crysknife']],greenDesc:'Once the center of Fremen desert resistance; under the God Emperor’s transformation, the old sietches slowly empty as open water spreads.'},
+{name:'The Deep Desert',kicker:'Open Erg · Worm Territory',desc:'Vast shifting dunes beyond the Shield Wall where Coriolis storms strip metal to dust and Shai-Hulud rules the spice-sand cycle.',stats:[['SURFACE TEMP','Up to 70°C midday'],['HAZARD','Coriolis winds & Makers'],['RESOURCE','Pre-spice masses & blows'],['TRAVEL','Sandwalk or Sandrider']],greenDesc:'Shrunk into the Sareer—a tightly contained ancestral desert reserve preserved around Leto II’s Citadel as the last home of sandworms.'},
+{name:'Shield Wall',kicker:'Natural Bastion · Tectonic Ridge',desc:'A towering arc of fractured stone sheltering the Arrakeen basin from full-force sandstorms—until atomics breach the rock before the final battle.',stats:[['ELEVATION','Towering escarpment'],['FUNCTION','Storm & worm barrier'],['EVENT','Breached at 10,193 A.G.'],['ECOLOGY','Border of the bled']],greenDesc:'Its weathered ridges overlook expanding grasslands and canals once the planetary terraforming cycle stabilizes.'}
+];
+
+const sourcesText='Sources: Frank Herbert’s Dune (1965), Dune Messiah (1969), Children of Dune (1976), God Emperor of Dune (1981), Heretics of Dune (1984), and Chapterhouse: Dune (1985). Adaptation entries describe screen works independently. Brian Herbert and Kevin J. Anderson’s expanded novels have separate chronology; this archive labels rather than merges those details. Summaries are original and avoid extended quotation.';
+
+/* --- SVG Motif Generators --- */
+function charPortraitSVG(motif,accent){
+  const m={
+    hawk_eye:`<circle cx="24" cy="24" r="14" fill="none" stroke="${accent}" stroke-width="1.2"/><circle cx="24" cy="24" r="6" fill="#7bc0cc" opacity=".85"/><path d="M8 24Q24 11 40 24Q24 37 8 24Z" fill="none" stroke="${accent}" stroke-width="1.4"/><path d="M24 4v6M24 38v6" stroke="${accent}"/>`,
+    veil:`<path d="M12 38Q24 8 36 38Z" fill="none" stroke="${accent}" stroke-width="1.4"/><circle cx="24" cy="20" r="5" fill="${accent}" opacity=".35"/><path d="M16 14Q24 6 32 14" fill="none" stroke="#8db5bc" stroke-width="1.2"/>`,
+    crescent:`<path d="M29 10A14 14 0 1 0 29 38A11 11 0 1 1 29 10Z" fill="${accent}" opacity=".82"/><path d="M14 34L35 13" stroke="#8db5bc" stroke-width="1.4"/>`,
+    crown_hawk:`<path d="M10 32L14 16L24 23L34 16L38 32Z" fill="none" stroke="${accent}" stroke-width="1.4"/><path d="M12 36h24" stroke="${accent}" stroke-width="1.6"/>`,
+    iron_mask:`<polygon points="24,8 37,16 34,34 24,40 14,34 11,16" fill="none" stroke="${accent}" stroke-width="1.4"/><line x1="16" y1="22" x2="32" y2="22" stroke="${accent}"/><circle cx="24" cy="30" r="3" fill="${accent}"/>`,
+    blades:`<path d="M12 36L36 12M36 36L12 12" stroke="${accent}" stroke-width="1.8"/><circle cx="24" cy="24" r="7" fill="none" stroke="#e7dcc6" stroke-opacity=".5"/>`,
+    stillsuit:`<path d="M24 8L35 18L31 38H17L13 18Z" fill="none" stroke="${accent}" stroke-width="1.4"/><path d="M18 23h12M24 14v24" stroke="${accent}" stroke-opacity=".6"/>`,
+    twin_swords:`<path d="M15 38L33 10M33 38L15 10" stroke="${accent}" stroke-width="1.5"/><path d="M13 30h8M27 30h8" stroke="${accent}"/>`,
+    baliset:`<ellipse cx="24" cy="29" rx="9" ry="11" fill="none" stroke="${accent}" stroke-width="1.4"/><line x1="24" y1="7" x2="24" y2="38" stroke="${accent}"/><line x1="21" y1="10" x2="27" y2="10" stroke="${accent}"/>`,
+    mentat:`<polygon points="24,8 38,24 24,40 10,24" fill="none" stroke="${accent}" stroke-width="1.4"/><circle cx="24" cy="24" r="4" fill="#b95d36"/>`,
+    chronicle:`<rect x="13" y="10" width="22" height="28" fill="none" stroke="${accent}" stroke-width="1.4"/><line x1="17" y1="17" x2="31" y2="17" stroke="${accent}"/><line x1="17" y1="23" x2="31" y2="23" stroke="${accent}"/><line x1="17" y1="29" x2="26" y2="29" stroke="${accent}"/>`,
+    sun_eye:`<circle cx="24" cy="24" r="9" fill="none" stroke="${accent}" stroke-width="1.4"/><circle cx="24" cy="24" r="3" fill="#7bc0cc"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4" stroke="${accent}"/>`,
+    sandworm_crown:`<circle cx="24" cy="24" r="15" fill="none" stroke="${accent}" stroke-width="1.3" stroke-dasharray="4 3"/><circle cx="24" cy="24" r="9" fill="none" stroke="${accent}" stroke-width="1.5"/><circle cx="24" cy="24" r="3" fill="${accent}"/>`,
+    twin_gem:`<polygon points="18,12 24,24 18,36 12,24" fill="none" stroke="${accent}" stroke-width="1.3"/><polygon points="30,12 36,24 30,36 24,24" fill="none" stroke="#8db5bc" stroke-width="1.3"/>`,
+    orbit_break:`<circle cx="24" cy="24" r="14" fill="none" stroke="${accent}" stroke-dasharray="16 10" stroke-width="1.4"/><path d="M12 36Q24 24 38 11" stroke="#e7dcc6" stroke-width="1.5"/><circle cx="38" cy="11" r="2.5" fill="${accent}"/>`
+  };
+  return `<svg viewBox="0 0 48 48">${m[motif]||m.hawk_eye}</svg>`;
+}
+
+function houseCrestSVG(crest,accent){
+  const c={
+    hawk:`<polygon points="30,6 54,18 48,46 30,56 12,46 6,18" fill="none" stroke="${accent}" stroke-opacity=".45"/><path d="M15 28L30 16L45 28L36 27L30 44L24 27Z" fill="none" stroke="${accent}" stroke-width="1.8"/><circle cx="30" cy="24" r="2.5" fill="${accent}"/>`,
+    ram:`<polygon points="30,6 54,18 48,46 30,56 12,46 6,18" fill="none" stroke="${accent}" stroke-opacity=".45"/><path d="M16 24C10 14 22 10 26 20M44 24C50 14 38 10 34 20M22 26L30 43L38 26Z" fill="none" stroke="${accent}" stroke-width="1.8"/>`,
+    lion:`<circle cx="30" cy="30" r="22" fill="none" stroke="${accent}" stroke-opacity=".5"/><path d="M18 36L21 20L30 26L39 20L42 36Z" fill="none" stroke="${accent}" stroke-width="1.7"/><circle cx="30" cy="16" r="3" fill="${accent}"/>`,
+    gear:`<circle cx="30" cy="30" r="14" fill="none" stroke="${accent}" stroke-width="1.6" stroke-dasharray="5 3"/><circle cx="30" cy="30" r="6" fill="none" stroke="${accent}" stroke-width="1.4"/><path d="M30 8v8M30 44v8M8 30h8M44 30h8" stroke="${accent}"/>`,
+    helix:`<circle cx="30" cy="30" r="21" fill="none" stroke="${accent}" stroke-opacity=".4"/><path d="M18 14Q42 30 18 46M42 14Q18 30 42 46" fill="none" stroke="${accent}" stroke-width="1.7"/>`,
+    lotus:`<path d="M30 10Q42 26 30 48Q18 26 30 10Z" fill="none" stroke="${accent}" stroke-width="1.6"/><path d="M14 26Q26 24 30 46Q14 40 14 26ZM46 26Q34 24 30 46Q46 40 46 26Z" fill="none" stroke="${accent}" stroke-opacity=".75" stroke-width="1.3"/>`
+  };
+  return `<svg viewBox="0 0 60 60">${c[crest]||c.hawk}</svg>`;
+}
+
+function factionSigilSVG(sigil){
+  const s={
+    bg:`<circle cx="24" cy="24" r="18" fill="none" stroke="#8db5bc" stroke-width="1.3"/><path d="M10 24Q24 12 38 24Q24 36 10 24Z" fill="none" stroke="#c7a46a" stroke-width="1.4"/><circle cx="24" cy="24" r="4" fill="#7bc0cc"/>`,
+    fremen:`<path d="M10 34Q24 18 38 34" fill="none" stroke="#c7a46a" stroke-width="1.5"/><path d="M24 8v28M16 18l8-8 8 8" fill="none" stroke="#7bc0cc" stroke-width="1.4"/>`,
+    guild:`<circle cx="24" cy="24" r="16" fill="none" stroke="#c7a46a" stroke-dasharray="4 4"/><ellipse cx="24" cy="24" rx="19" ry="7" transform="rotate(-25 24 24)" fill="none" stroke="#8db5bc" stroke-width="1.3"/><circle cx="24" cy="24" r="3.5" fill="#c7a46a"/>`,
+    mentat:`<polygon points="24,6 40,24 24,42 8,24" fill="none" stroke="#c7a46a" stroke-width="1.4"/><polygon points="24,13 33,24 24,35 15,24" fill="none" stroke="#b95d36" stroke-width="1.3"/>`,
+    sardaukar:`<path d="M13 37L35 11M35 37L13 11" stroke="#b95d36" stroke-width="1.8"/><polygon points="24,7 38,16 34,35 24,42 14,35 10,16" fill="none" stroke="#c7a46a" stroke-opacity=".55"/>`,
+    choam:`<rect x="10" y="10" width="28" height="28" fill="none" stroke="#c7a46a" stroke-width="1.3"/><circle cx="24" cy="24" r="8" fill="none" stroke="#8db5bc" stroke-width="1.4"/><line x1="10" y1="24" x2="38" y2="24" stroke="#c7a46a" stroke-opacity=".5"/>`
+  };
+  return `<svg viewBox="0 0 48 48">${s[sigil]||s.choam}</svg>`;
+}
+
+function adaptPlateSVG(motif){
+  const m={
+    books:`<svg viewBox="0 0 260 110" preserveAspectRatio="xMidYMid slice"><rect width="260" height="110" fill="#120e09"/><circle cx="195" cy="42" r="24" fill="#d99c52" opacity=".28"/><path d="M0 84Q75 56 140 82T260 72V110H0Z" fill="#7d4a26"/><path d="M0 95Q90 74 175 94T260 88V110H0Z" fill="#c78846" opacity=".7"/><rect x="26" y="22" width="44" height="62" fill="#18130d" stroke="#c7a46a" stroke-opacity=".6"/><line x1="34" y1="36" x2="62" y2="36" stroke="#c7a46a"/><line x1="34" y1="45" x2="58" y2="45" stroke="#998d77"/></svg>`,
+    lynch:`<svg viewBox="0 0 260 110" preserveAspectRatio="xMidYMid slice"><rect width="260" height="110" fill="#0d0e11"/><polygon points="130,14 210,92 50,92" fill="none" stroke="#c7a46a" stroke-opacity=".45"/><circle cx="130" cy="58" r="26" fill="none" stroke="#7bc0cc" stroke-opacity=".55" stroke-width="2"/><circle cx="130" cy="58" r="10" fill="#b95d36" opacity=".6"/><path d="M20 92H240" stroke="#c7a46a" stroke-opacity=".4"/></svg>`,
+    villeneuve:`<svg viewBox="0 0 260 110" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="vsky" x2="0" y2="1"><stop stop-color="#19130d"/><stop offset="1" stop-color="#8b4f28"/></linearGradient></defs><rect width="260" height="110" fill="url(#vsky)"/><circle cx="176" cy="52" r="34" fill="#e6ae65" opacity=".35"/><circle cx="176" cy="52" r="26" fill="#0d0a08"/><polygon points="44,95 95,28 148,95" fill="#17120e" stroke="#c7a46a" stroke-opacity=".35"/><path d="M0 94Q130 84 260 95V110H0Z" fill="#0d0a08"/></svg>`,
+    prophecy_tv:`<svg viewBox="0 0 260 110" preserveAspectRatio="xMidYMid slice"><rect width="260" height="110" fill="#0b1012"/><circle cx="130" cy="55" r="36" fill="none" stroke="#8db5bc" stroke-opacity=".45"/><circle cx="130" cy="55" r="22" fill="none" stroke="#c7a46a" stroke-dasharray="3 4"/><path d="M84 55Q130 20 176 55Q130 90 84 55Z" fill="none" stroke="#8db5bc" stroke-width="1.4"/><circle cx="130" cy="55" r="5" fill="#7bc0cc"/></svg>`
+  };
+  return m[motif]||m.books;
+}
+
+/* --- 01 Timeline --- */
+function sceneMarkup(title,idx){
+  let type='dunes';
+  if(/harvester takes/i.test(title))type='worm';
+  else if(/harvesters/i.test(title))type='harvest';
+  else if(/Butlerian|machine/i.test(title))type='machine';
+  else if(/Villeneuve/i.test(title))type='film';
+  else if(/crossing|joins the Fremen|survival/i.test(title))type='flight';
+  else if(/fall|revolution|assault/i.test(title))type='battle';
+  else if(/arrives/i.test(title))type='arrival';
+  else if(/Messiah|Paul confronts/i.test(title))type='vision';
+  else if(/reign|Golden Path/i.test(title))type='golden';
+  else if(/Scattering/i.test(title))type='scatter';
+  else if(/Imperium|Corrino/i.test(title))type='imperium';
+  else if(/Sisterhood|Bene Gesserit/i.test(title))type='sister';
+  else if(/Fremen|desert endure/i.test(title))type='fremen';
+  else if(/Atreides/i.test(title))type='atreides';
+
+  let motif={
+    harvest:`<g class="rig variant" transform="translate(205 117)"><path d="M0 0h64l-7 26H9Z" fill="#292621" stroke="#c28c4c"/><path d="M-8 2h78M12 27l-5 12m49-12 6 12" stroke="#d3a365" stroke-width="2"/><circle cx="24" cy="8" r="2" fill="#e4b35e"/></g><g class="grain-fall">${Array.from({length:16},(_,i)=>`<circle cx="${190+i*5}" cy="${116+(i%5)*6}" r="1.2" fill="#efc074"/>`).join('')}</g>`,
+    worm:`<g class="worm-rise variant"><path d="M280 158 Q291 91 345 67 Q392 47 421 106 Q439 135 461 154 Q411 136 375 151 Q321 171 280 158Z" fill="#211b18" stroke="#ceb080" stroke-opacity=".55"/><path d="M348 77 Q377 67 402 97" fill="none" stroke="#d8b477" stroke-opacity=".55" stroke-width="3"/><path d="M320 143 Q362 125 411 143" fill="none" stroke="#e9c185" stroke-opacity=".4" stroke-width="2"/></g><g class="rig" transform="translate(205 117)"><path d="M0 0h64l-7 26H9Z" fill="#292621" stroke="#c28c4c"/></g>`,
+    flight:`<g class="thopter variant" transform="translate(392 69)"><path d="M0 14 25 7 44 11 64 4 72 11 48 17 38 29 32 28 34 17 16 19 8 24 3 22 9 16Z" fill="#1b1c19" stroke="#c4a070"/><path d="M22 9 4 -4M43 10 62 -5" stroke="#b99b72" stroke-width="2"/></g><g fill="#151614" opacity=".8"><path d="M240 127l5-13 5 13m17-2 4-11 5 11"/></g>`,
+    battle:`<g class="battle-flash variant"><path d="M155 130V74m0 9 40-10 18 10-22 10-36-2" stroke="#24211d" stroke-width="4" fill="none"/><path d="M465 125V68m0 12 34-9 20 10-21 9-33-1" stroke="#29211b" stroke-width="4" fill="none"/><circle cx="178" cy="95" r="3" fill="#efaa58"><animate attributeName="opacity" values=".1;1;.2" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="491" cy="98" r="2.5" fill="#efaa58"><animate attributeName="opacity" values="1;.1;1" dur="2.2s" repeatCount="indefinite"/></circle></g>`,
+    arrival:`<g class="thopter variant" transform="translate(400 62)"><path d="M0 14 25 7 44 11 64 4 72 11 48 17 38 29 32 28 34 17 16 19 8 24 3 22 9 16Z" fill="#1b1c19" stroke="#c4a070"/><path d="M22 9 4 -4M43 10 62 -5" stroke="#b99b72" stroke-width="2"/></g><path d="M100 139V83h70v56M111 83V60h47v23" fill="#211c18" stroke="#bd9160" stroke-opacity=".55"/>`,
+    vision:`<g class="vision-rings variant" fill="none" stroke="#8bb9c2" stroke-opacity=".65"><ellipse cx="365" cy="104" rx="40" ry="27"><animate attributeName="rx" values="20;54;20" dur="5s" repeatCount="indefinite"/></ellipse><ellipse cx="365" cy="104" rx="65" ry="42"><animate attributeName="ry" values="20;47;20" dur="6s" repeatCount="indefinite"/></ellipse></g>`,
+    golden:`<g class="golden-threads variant" fill="none" stroke="#d5b06c" stroke-opacity=".6"><path d="M340 163 Q350 126 358 87M350 132 Q316 108 292 86M352 121 Q390 95 425 80M356 103 Q369 79 376 51" stroke-width="2"><animate attributeName="stroke-opacity" values=".18;.8;.18" dur="4s" repeatCount="indefinite"/></path><circle cx="356" cy="118" r="5" fill="#d5b06c"/></g>`,
+    scatter:`<g class="starfield variant" fill="#e4c58a">${Array.from({length:22},(_,i)=>`<circle cx="${200+(i*71)%390}" cy="${36+(i*37)%110}" r="${i%4===0?2:1}" opacity=".${4+i%5}"><animate attributeName="opacity" values=".2;.95;.2" dur="${2+i%4}s" repeatCount="indefinite"/></circle>`).join('')}</g>`,
+    imperium:`<path d="M410 143V83h70v60m-59-60V61h48v22" fill="#211c18" stroke="#bd9160" stroke-opacity=".58"/><path d="M442 62l5-12 5 12" stroke="#d5af73"/><path d="M430 89h30v18h-30Z" fill="#9b2922" opacity=".62"/>`,
+    sister:`<g class="vision-rings variant" fill="none" stroke="#8bb9c2" stroke-opacity=".48"><circle cx="380" cy="102" r="38"><animate attributeName="r" values="25;52;25" dur="6s" repeatCount="indefinite"/></circle><path d="M380 63v78M341 102h78"/></g><path d="M370 141q10-35 20 0m-6-16q12-30 22 16" stroke="#171916" fill="none" stroke-width="5"/>`,
+    fremen:`<g fill="#171614"><path d="M310 150l8-32 8 32m-4-23 14-8m-40 26 10-28 8 28m-3-18 14-7"/><path d="M355 150l7-39 8 39m-5-25 14-10"/></g><circle cx="390" cy="65" r="14" fill="#97aeb0" opacity=".42"/>`,
+    atreides:`<path d="M440 146V85h72v61m-60-61V66h48v19" fill="#171916" stroke="#b79669" stroke-opacity=".55"/><path d="M455 108q18-24 38 0-18 23-38 0Z" fill="none" stroke="#b79669" stroke-opacity=".7"/>`,
+    machine:`<g stroke="#c79e6a" stroke-opacity=".55" fill="none"><circle cx="395" cy="102" r="32"><animateTransform attributeName="transform" type="rotate" from="0 395 102" to="360 395 102" dur="18s" repeatCount="indefinite"/></circle><circle cx="395" cy="102" r="16" stroke="#b95d36" stroke-opacity=".7"><animateTransform attributeName="transform" type="rotate" from="360 395 102" to="0 395 102" dur="11s" repeatCount="indefinite"/></circle><path d="M395 62v80m-40-40h80m-65-27 54 54m0-54-54 54"/></g>`,
+    film:`<g fill="none" stroke="#e5b878" stroke-opacity=".55"><circle cx="430" cy="84" r="38"/><circle cx="430" cy="84" r="26" fill="#090907" fill-opacity=".72"/><polygon points="270,145 335,58 400,145" fill="#19140f" stroke-opacity=".4"/></g>`,
+    dunes:`<circle cx="385" cy="64" r="18" fill="#d9a868" opacity=".32"/>`
+  };
+  const uid=`${type}-${idx}`;
+  return `<div class="event-scene scene-${type}" aria-hidden="true"><svg viewBox="0 0 640 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky-${uid}" x2="0" y2="1"><stop stop-color="#111719"/><stop offset="1" stop-color="#9a603d"/></linearGradient><radialGradient id="sun-${uid}"><stop stop-color="#ffd29a" stop-opacity=".5"/><stop offset="1" stop-color="#f3ad66" stop-opacity="0"/></radialGradient></defs><rect width="640" height="180" fill="url(#sky-${uid})"/><circle cx="496" cy="50" r="58" fill="url(#sun-${uid})"/><path d="M0 112 Q140 71 260 113 T640 105 V180 H0Z" fill="#6e4329"/><path class="sandwave" d="M0 138 Q150 94 300 132 T660 126 V180 H0Z" fill="#bd7941"/><path d="M0 159 Q140 123 280 151 T640 146 V180 H0Z" fill="#d3914d"/>${motif[type]||''}<g class="grain-fall" fill="#f3c27c" opacity=".48">${Array.from({length:8},(_,i)=>`<circle cx="${35+i*78}" cy="${75+(i%4)*18}" r="1.3"/>`).join('')}</g></svg></div>`;
+}
+
+const filters=['ALL','BOOKS','FILMS'];
+let active='ALL';
+let eventObserver;
+
+function renderTimeline(){
+  document.getElementById('filters').innerHTML=filters.map(x=>`<button class="filter ${x===active?'active':''}" onclick="active='${x}';renderTimeline()">${x==='ALL'?'ALL CONTINUITIES':x}</button>`).join('');
+  let cur='',html='';
+  const list=events.filter(e=>active==='ALL'||(active==='BOOKS'&&e.filter==='Books')||(active==='FILMS'&&e.filter==='Films'));
+  list.forEach((e,i)=>{
+    if(e.era!==cur){cur=e.era;html+=`<div class="era-label">${cur}</div><div class="events">`;}
+    html+=`<article class="event" onclick="this.classList.toggle('open')"><div class="event-year">${e.year}</div><div><h3>${e.title}</h3><p>${e.desc}</p></div><span class="tag">${e.tag}</span>${sceneMarkup(e.title,i)}<div class="event-detail"><strong>Context</strong><br>${e.detail}<br><br><strong>Characters</strong> · ${e.people}<br><strong>Locations</strong> · ${e.place}<br><strong>Source note</strong> · ${e.source}</div></article>`;
+    const next=list[i+1];
+    if(!next||next.era!==cur)html+='</div>';
+  });
+  document.getElementById('timeline-list').innerHTML=html;
+  document.querySelectorAll('.event').forEach((el,i)=>{
+    el.style.transitionDelay=(i%3)*80+'ms';
+    eventObserver.observe(el);
+  });
+}
+
+/* --- 02 Characters & Compare Mode --- */
+const charFilters=['ALL','ATREIDES','HARKONNEN','FREMEN','IMPERIAL'];
+let activeCharFilter='ALL';
+let compareMode=false;
+let comparePicks=[];
+
+function renderChars(){
+  document.getElementById('char-filters').innerHTML=charFilters.map(f=>`<button class="filter ${f===activeCharFilter?'active':''}" onclick="activeCharFilter='${f}';renderChars()">${f}</button>`).join('');
+  const q=(document.getElementById('char-search')?.value||'').toLowerCase();
+  const visible=chars.map((c,idx)=>({...c,idx})).filter(c=>{
+    const matchQ=!q||`${c.name} ${c.sub} ${c.desc} ${c.skills}`.toLowerCase().includes(q);
+    const matchF=activeCharFilter==='ALL'||c.faction===activeCharFilter;
+    return matchQ&&matchF;
+  });
+  document.getElementById('char-grid').innerHTML=visible.map(c=>{
+    const t=factionTheme[c.faction]||factionTheme.ATREIDES;
+    const isPicked=comparePicks.includes(c.idx);
+    return `<article class="char ${isPicked?'picked':''}" style="--accent:${t.accent};--glow:${t.glow}" onclick="handleCharClick(${c.idx})">
+      <div class="char-top">
+        <div class="char-portrait">${charPortraitSVG(c.motif,t.accent)}</div>
+        <span class="char-badge">${t.label}</span>
+      </div>
+      <h3>${c.name}</h3>
+      <small>${c.sub}</small>
+      <p>${c.desc}</p>
+      <div class="char-foot"><span>${isPicked?'SELECTED FOR COMPARE':'OPEN DOSSIER'}</span><span>→</span></div>
+    </article>`;
+  }).join('')||'<p style="color:var(--muted)">No archive entries match this filter.</p>';
+}
+
+function handleCharClick(idx){
+  if(!compareMode){
+    const c=chars[idx];
+    openLore(c.name,c.sub,c.desc,c.skills);
+    return;
+  }
+  if(comparePicks.includes(idx)){
+    comparePicks=comparePicks.filter(i=>i!==idx);
+  }else{
+    comparePicks.push(idx);
+  }
+  if(comparePicks.length===2){
+    const [a,b]=comparePicks.map(i=>chars[i]);
+    openCompareDrawer(a,b);
+    comparePicks=[];
+    toggleCompareMode(false);
+  }else{
+    document.getElementById('compare-status').textContent=`COMPARE MODE · ${comparePicks.length===1?chars[comparePicks[0]].name+' SELECTED — CHOOSE 1 MORE':'SELECT 2 CHARACTER CARDS'}`;
+    renderChars();
+  }
+}
+
+function toggleCompareMode(force){
+  compareMode=typeof force==='boolean'?force:!compareMode;
+  comparePicks=[];
+  document.getElementById('compare-btn').classList.toggle('active',compareMode);
+  document.getElementById('compare-banner').classList.toggle('on',compareMode);
+  document.getElementById('compare-status').textContent='COMPARE MODE ACTIVE · SELECT 2 CHARACTER CARDS';
+  renderChars();
+}
+
+function compareRandomPair(){
+  const aIdx=Math.floor(Math.random()*chars.length);
+  let bIdx=Math.floor(Math.random()*chars.length);
+  while(bIdx===aIdx)bIdx=Math.floor(Math.random()*chars.length);
+  openCompareDrawer(chars[aIdx],chars[bIdx]);
+}
+
+function openCompareDrawer(a,b){
+  const ta=factionTheme[a.faction],tb=factionTheme[b.faction];
+  document.getElementById('drawer-body').innerHTML=`
+    <div class="kicker">Imperial Archive / Character Comparison</div>
+    <h2>${a.name} / ${b.name}</h2>
+    <div class="sub">${a.faction} vs ${b.faction}</div>
+    <div class="compare-grid">
+      <div class="compare-col" style="border-top:2px solid ${ta.accent}">
+        <div class="char-portrait">${charPortraitSVG(a.motif,ta.accent)}</div>
+        <h3>${a.name}</h3>
+        <small>${a.sub}</small>
+        <p>${a.desc}</p>
+        <h4>CAPABILITIES</h4>
+        <p>${a.skills}</p>
+      </div>
+      <div class="compare-col" style="border-top:2px solid ${tb.accent}">
+        <div class="char-portrait">${charPortraitSVG(b.motif,tb.accent)}</div>
+        <h3>${b.name}</h3>
+        <small>${b.sub}</small>
+        <p>${b.desc}</p>
+        <h4>CAPABILITIES</h4>
+        <p>${b.skills}</p>
+      </div>
+    </div>
+    <h4>HISTORICAL INTERSECTION</h4>
+    <div class="related">${a.faction===b.faction?'Bound within the same core orbit ('+a.faction+'), though their choices often pull that allegiance in opposing directions.':'Positioned across distinct Imperial currents ('+a.faction+' & '+b.faction+'), illustrating how private choices ripple across Houses and epochs.'}<br><br>${sourcesText}</div>`;
+  document.getElementById('drawer').classList.add('open');
+}
+
+/* --- 03 Great Houses & Imperial Nexus --- */
+let activeHouseIdx=0;
+
+function renderHouses(){
+  const svg=document.getElementById('nexus-svg');
+  const edgesHTML=nexusEdges.map(e=>{
+    const a=houses[e.from],b=houses[e.to];
+    const isHit=e.from===activeHouseIdx||e.to===activeHouseIdx;
+    return `<line class="nexus-edge" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${e.color}" stroke-width="${isHit?2.4:1}" stroke-opacity="${isHit?.88:.24}" ${e.type==='tension'?'stroke-dasharray="4 4"':''}/>`;
+  }).join('');
+
+  const nodesHTML=houses.map((h,i)=>{
+    const isActive=i===activeHouseIdx;
+    return `<g class="nexus-node ${isActive?'active':''}" transform="translate(${h.x} ${h.y})" onclick="selectHouse(${i})" style="color:${h.accent}">
+      <circle r="${isActive?25:20}" fill="#0d0b08" stroke="${h.accent}" stroke-width="${isActive?2:1.2}"/>
+      <circle r="${isActive?31:24}" fill="none" stroke="${h.accent}" stroke-opacity="${isActive?.45:0}" stroke-dasharray="3 4"/>
+      <text y="3" text-anchor="middle" fill="#e7dcc6" font-family="DM Mono,monospace" font-size="9" letter-spacing="1">${h.name.slice(0,3)}</text>
+      <text y="38" text-anchor="middle" fill="${isActive?'#e7dcc6':'#998d77'}" font-family="DM Mono,monospace" font-size="8" letter-spacing="1.4">${h.name}</text>
+    </g>`;
+  }).join('');
+
+  svg.innerHTML=`<defs><radialGradient id="nxGlow"><stop stop-color="#c7a46a" stop-opacity=".14"/><stop offset="1" stop-color="#c7a46a" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="280" cy="152" r="135" fill="url(#nxGlow)" stroke="#514632" stroke-opacity=".35"/>
+    <circle cx="280" cy="152" r="78" fill="none" stroke="#514632" stroke-opacity=".28" stroke-dasharray="2 6"/>
+    ${edgesHTML}${nodesHTML}`;
+
+  const h=houses[activeHouseIdx];
+  const rels=nexusEdges.filter(e=>e.from===activeHouseIdx||e.to===activeHouseIdx).map(e=>{
+    const other=houses[e.from===activeHouseIdx?e.to:e.from];
+    return `<div style="margin-bottom:6px;font:10px var(--mono);color:${e.color}">● ${other.name} — <span style="color:#c8b99f">${e.label}</span></div>`;
+  }).join('');
+
+  document.getElementById('nexus-panel').innerHTML=`
+    <div class="kicker">Imperial Nexus · ${h.worlds}</div>
+    <h3 style="color:${h.accent}">${h.name}</h3>
+    <p>${h.desc}</p>
+    ${rels}
+    <div style="margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <button class="outline" style="padding:9px 14px;font-size:9px" onclick="openHouse(${activeHouseIdx})">OPEN FULL DOSSIER →</button>
+    </div>`;
+
+  document.getElementById('house-grid').innerHTML=houses.map((x,i)=>`
+    <article class="house-card ${i===activeHouseIdx?'active':''}" style="--accent:${x.accent};--glow:${x.glow}" onclick="selectHouse(${i});openHouse(${i})">
+      <div class="house-top">
+        <div>
+          <div class="house-world">${x.worlds}</div>
+          <h3>${x.name}</h3>
+        </div>
+        <div class="house-crest">${houseCrestSVG(x.crest,x.accent)}</div>
+      </div>
+      <p>${x.desc}</p>
+      <div class="house-meta"><span>${x.extra}</span><span>DOSSIER →</span></div>
+    </article>`).join('');
+}
+
+function selectHouse(i){activeHouseIdx=i;renderHouses();}
+function openHouse(i){const h=houses[i];openLore(h.name,h.worlds,h.desc,h.extra);}
+
+/* --- 04 Prophecy Engine --- */
+let activePropIdx=0;
+
+function renderProphecyEngine(){
+  const pts=prophecies.map((p,i)=>{
+    const ang=(-90+i*72)*Math.PI/180;
+    const x=200+Math.cos(ang)*132,y=200+Math.sin(ang)*132;
+    return {x,y,p,i};
+  });
+
+  const svg=document.getElementById('astrolabe-svg');
+  svg.innerHTML=`
+    <defs><radialGradient id="ibadCore"><stop stop-color="#7bc0cc" stop-opacity=".8"/><stop offset="1" stop-color="#7bc0cc" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="200" cy="200" r="165" fill="none" stroke="#475c5f" stroke-dasharray="2 5"/>
+    <g class="astro-ring-slow">
+      <circle cx="200" cy="200" r="132" fill="none" stroke="#8db5bc" stroke-opacity=".38"/>
+      <polygon points="200,68 325,159 277,307 123,307 75,159" fill="none" stroke="#c7a46a" stroke-opacity=".28"/>
+    </g>
+    <g class="astro-ring-rev">
+      <circle cx="200" cy="200" r="82" fill="none" stroke="#c7a46a" stroke-opacity=".45" stroke-dasharray="10 6"/>
+      <circle cx="200" cy="200" r="46" fill="none" stroke="#7bc0cc" stroke-opacity=".55"/>
+    </g>
+    ${pts.map(pt=>`<line x1="200" y1="200" x2="${pt.x}" y2="${pt.y}" stroke="${pt.i===activePropIdx?'#7bc0cc':'#526869'}" stroke-width="${pt.i===activePropIdx?1.8:1}" stroke-opacity="${pt.i===activePropIdx?.9:.38}"/>`).join('')}
+    <circle cx="200" cy="200" r="30" fill="url(#ibadCore)"/>
+    <path d="M168 200Q200 174 232 200Q200 226 168 200Z" fill="#090c0c" stroke="#7bc0cc" stroke-width="1.5"/>
+    <circle cx="200" cy="200" r="7" fill="#7bc0cc"/>
+    ${pts.map(pt=>`
+      <g class="astro-node ${pt.i===activePropIdx?'active':''}" onclick="selectProphecy(${pt.i})">
+        <circle cx="${pt.x}" cy="${pt.y}" r="${pt.i===activePropIdx?11:8}" fill="${pt.i===activePropIdx?'#7bc0cc':'#142023'}" stroke="#c7a46a" stroke-width="1.5"/>
+        <text x="${pt.x}" y="${pt.y+(pt.y<200?-16:22)}" text-anchor="middle" fill="${pt.i===activePropIdx?'#e7dcc6':'#9db2b3'}" font-family="DM Mono,monospace" font-size="8.5" letter-spacing="1">${pt.p.title.split(' ')[0].toUpperCase()}</text>
+      </g>`).join('')}`;
+
+  document.getElementById('prop-list').innerHTML=prophecies.map((p,i)=>`
+    <div class="prop ${i===activePropIdx?'active':''}" onclick="selectProphecy(${i})">
+      <strong>${p.title}</strong>
+      <i>${i===activePropIdx?'ACTIVE NODE ◈':'INSPECT ↗'}</i>
+    </div>`).join('');
+
+  const cur=prophecies[activePropIdx];
+  document.getElementById('prop-readout').innerHTML=`
+    <div class="kicker">${cur.origin}</div>
+    <h3 style="font-size:28px;font-weight:400;margin:6px 0 8px">${cur.title}</h3>
+    <p style="margin:0;color:#c2b7a0;font-size:16px">${cur.summary}. <span style="color:var(--blue)">${cur.note}.</span></p>
+    <div class="prop-stages">
+      <div class="prop-stage"><span>01 · SEED</span><b>${cur.seed}</b></div>
+      <div class="prop-stage"><span>02 · CATALYST</span><b>${cur.catalyst}</b></div>
+      <div class="prop-stage"><span>03 · CONSEQUENCE</span><b>${cur.outcome}</b></div>
+    </div>
+    <button class="outline" style="padding:8px 14px;font-size:9px" onclick="openProphecy(${activePropIdx})">OPEN ARCHIVE RECORD →</button>`;
+}
+
+function selectProphecy(i){activePropIdx=i;renderProphecyEngine();}
+function openProphecy(i){const p=prophecies[i];openLore(p.title,p.origin,p.summary,`${p.note}. Seed: ${p.seed}. Outcome: ${p.outcome}.`);}
+
+/* --- 05 Planetary Map & Thumper --- */
+let activeLocIdx=0;
+let arrakisEra='desert';
+
+function selectLocation(i){
+  activeLocIdx=i;
+  document.querySelectorAll('.map-pin').forEach((p,n)=>p.classList.toggle('active',n===i));
+  renderPlanetInfo();
+}
+
+function setArrakisEra(era){
+  arrakisEra=era;
+  document.getElementById('arrakis-map').classList.toggle('green-era',era==='green');
+  document.getElementById('era-desert').classList.toggle('active',era==='desert');
+  document.getElementById('era-green').classList.toggle('active',era==='green');
+  document.getElementById('map-hud').textContent=era==='green'?'ECOLOGICAL TRANSFORMATION · SAREER RESERVE ACTIVE':'SURFACE SCAN · CLICK SAND FOR SEISMIC PULSE';
+  renderPlanetInfo();
+}
+
+function renderPlanetInfo(){
+  const loc=arrakisLocations[activeLocIdx];
+  const desc=arrakisEra==='green'?loc.greenDesc:loc.desc;
+  document.getElementById('map-info').innerHTML=`
+    <div class="kicker">${loc.kicker}</div>
+    <h3>${loc.name}</h3>
+    <p>${desc}</p>
+    <div class="map-stats">
+      ${loc.stats.map(s=>`<div><span>${s[0]}</span><b>${s[1]}</b></div>`).join('')}
+    </div>
+    <div style="margin-top:20px">
+      <button class="outline" style="padding:9px 14px;font-size:9px" onclick="planetNote('${loc.name}','${desc.replace(/'/g,"\\'")}')">OPEN FIELD DOSSIER →</button>
+    </div>`;
+}
+
+function spawnPulseAt(xPct,yPct,triggerWorm=false){
+  const map=document.getElementById('arrakis-map');
+  const ring=document.createElement('div');
+  ring.className='thumper-ring';
+  ring.style.left=xPct+'%';
+  ring.style.top=yPct+'%';
+  map.appendChild(ring);
+  setTimeout(()=>ring.remove(),1850);
+
+  if(triggerWorm){
+    const w=document.createElement('div');
+    w.className='worm-breach';
+    w.style.left=xPct+'%';
+    w.style.top=yPct+'%';
+    w.innerHTML=`<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="24" fill="#120c08" stroke="#f0bd76" stroke-width="2"/><circle cx="40" cy="40" r="14" fill="none" stroke="#b95d36" stroke-dasharray="3 3"/><circle cx="40" cy="40" r="6" fill="#e7a554"/></svg>`;
+    map.appendChild(w);
+    setTimeout(()=>w.remove(),2150);
+    document.getElementById('map-hud').textContent='WORMSIGN DETECTED · SHAI-HULUD APPROACHING';
+    toast('WORMSIGN DETECTED IN THE ERG');
+  }
+}
+
+function mapPulse(e){
+  const rect=e.currentTarget.getBoundingClientRect();
+  const x=((e.clientX-rect.left)/rect.width)*100;
+  const y=((e.clientY-rect.top)/rect.height)*100;
+  const deep=y>45&&arrakisEra==='desert';
+  spawnPulseAt(x,y,deep&&Math.random()<.55);
+}
+
+function deployThumper(){
+  const x=28+Math.random()*36,y=56+Math.random()*24;
+  spawnPulseAt(x,y,arrakisEra==='desert');
+  if(arrakisEra==='green')toast('NO WORMSIGN OUTSIDE THE SAREER');
+}
+
+function planetNote(n,d){openLore(n,'Arrakis · Field note',d,'Spice ecology · Fremen history · Imperial occupation');}
+
+/* --- 06 Factions Matrix --- */
+function renderFactions(){
+  document.getElementById('faction-grid').innerHTML=factions.map((f,i)=>`
+    <article class="faction-card" onclick="openFaction(${i})">
+      <div class="faction-head">
+        <div class="kicker">INSTITUTION / 0${i+1}</div>
+        <div class="faction-insignia">${factionSigilSVG(f.sigil)}</div>
+      </div>
+      <h3>${f.name}</h3>
+      <p>${f.desc}</p>
+      <div class="power-bars">
+        ${f.stats.map(s=>`<div class="pbar"><span>${s[0]}</span><div class="pbar-track"><div class="pbar-fill" style="width:${s[1]}%"></div></div></div>`).join('')}
+      </div>
+    </article>`).join('');
+}
+function openFaction(i){const f=factions[i];openLore(f.name,'Imperial Institution',f.desc,f.tags);}
+
+/* --- 07 Golden Path Interactive Canvas --- */
+const branchNotes=[
+  'Leto II accepts a terrible role: prolonged rule and transformation intended to make humanity resilient to centralized control. The novels show the costs through those who live under his empire.',
+  'After the God Emperor’s death, humanity disperses beyond the old Imperium. The scattering becomes a structural change that makes a single future harder to foresee or dominate.',
+  'Later generations inherit both the freedom and instability created by dispersal. This outcome is canonically connected to the Golden Path; individual hypothetical branches are interpretive, not alternate canon.'
+];
+let goldenPhase=0,goldenAnimT=0;
+
+function showBranch(i,silent=false){
+  goldenPhase=i;
+  document.getElementById('branch-out').textContent=branchNotes[i];
+  document.getElementById('branch-meta').textContent=`MODEL PHASE 0${i+1} / 03 · ${['PRESCIENT BOTTLENECK','DISPERSAL VECTORS','SIONA-SHIELDED FUTURES'][i]}`;
+  [0,1,2].forEach(n=>document.getElementById(`b-btn-${n}`).classList.toggle('active',n===i));
+  if(!silent)toast('THREAD REVEALED');
+}
+function cycleBranch(){showBranch((goldenPhase+1)%3);}
+
+const bc=document.getElementById('branches'),bctx=bc.getContext('2d');
+function sizeBranches(){
+  const dpr=Math.min(devicePixelRatio||1,1.5);
+  bc.width=bc.clientWidth*dpr;
+  bc.height=bc.clientHeight*dpr;
+  bctx.setTransform(dpr,0,0,dpr,0,0);
+}
+sizeBranches();
+addEventListener('resize',sizeBranches);
+
+function animateBranches(){
+  goldenAnimT+=0.016;
+  const w=bc.clientWidth,h=bc.clientHeight;
+  bctx.clearRect(0,0,w,h);
+  const ox=w*0.72,oy=h*0.56;
+
+  if(goldenPhase===0){
+    // Phase 0: Convergence bottleneck into the Tyrant's Golden Spine
+    for(let i=-4;i<=4;i++){
+      bctx.beginPath();
+      bctx.moveTo(w*0.42,oy+i*42);
+      bctx.bezierCurveTo(w*0.56,oy+i*36,w*0.64,oy+i*5,ox+90,oy);
+      bctx.strokeStyle=i===0?'#e5ba72':'#c7a46a44';
+      bctx.lineWidth=i===0?2.4:1;
+      bctx.stroke();
+    }
+    const pulse=6+Math.sin(goldenAnimT*2.5)*2.5;
+    bctx.beginPath();bctx.arc(ox,oy,pulse,0,Math.PI*2);
+    bctx.fillStyle='#e5ba72cc';bctx.fill();
+    bctx.beginPath();bctx.arc(ox,oy,pulse+14,0,Math.PI*2);
+    bctx.strokeStyle='#c7a46a44';bctx.stroke();
+  }else if(goldenPhase===1){
+    // Phase 1: The Scattering — radiating star-burst arcs
+    for(let i=0;i<18;i++){
+      const ang=(-Math.PI*0.75)+(i/17)*Math.PI*1.5;
+      const len=130+(i%3)*75+Math.sin(goldenAnimT*2+i)*12;
+      const nx=ox+Math.cos(ang)*len,ny=oy+Math.sin(ang)*len;
+      bctx.beginPath();bctx.moveTo(ox,oy);
+      bctx.quadraticCurveTo(ox+Math.cos(ang+0.25)*len*0.5,oy+Math.sin(ang+0.25)*len*0.5,nx,ny);
+      bctx.strokeStyle=i%3===0?'#7bc0ccaa':'#c7a46a88';
+      bctx.lineWidth=i%3===0?1.6:1;
+      bctx.stroke();
+      bctx.beginPath();bctx.arc(nx,ny,2.4,0,Math.PI*2);
+      bctx.fillStyle=i%3===0?'#7bc0cc':'#f0c37c';
+      bctx.fill();
+    }
+  }else{
+    // Phase 2: Humanity Unbound — recursive veiled branches beyond prescience
+    function branch(x,y,a,len,d){
+      if(d===0)return;
+      const sway=Math.sin(goldenAnimT+d)*0.04;
+      const nx=x+Math.cos(a+sway)*len,ny=y+Math.sin(a+sway)*len;
+      bctx.beginPath();bctx.moveTo(x,y);bctx.lineTo(nx,ny);
+      bctx.strokeStyle=d<=2?'#8a7ca3aa':'#c7a46a77';
+      bctx.lineWidth=d*0.45;
+      bctx.stroke();
+      branch(nx,ny,a-0.28,len*0.76,d-1);
+      branch(nx,ny,a+0.26,len*0.74,d-1);
+    }
+    branch(w*0.68,h*0.86,-Math.PI/2,64,5);
+    branch(w*0.84,h*0.82,-Math.PI/2-0.18,52,4);
+  }
+  requestAnimationFrame(animateBranches);
+}
+animateBranches();
+
+/* --- 08 Adaptations --- */
+function renderAdapt(){
+  document.getElementById('adapt-grid').innerHTML=adapt.map((x,i)=>`
+    <div class="adapt-item" onclick="openAdapt(${i})">
+      <div class="adapt-plate">${adaptPlateSVG(x.motif)}</div>
+      <small>${x.tag}</small>
+      <b>${x.title}</b>
+      <p>${x.desc}</p>
+      <div class="adapt-more">COMPARE CONTINUITY →</div>
+    </div>`).join('');
+}
+function openAdapt(i){const x=adapt[i];openLore(x.title,x.tag,x.desc,x.detail);}
+
+/* --- Drawer, Search, Intro, Toast, Audio --- */
+function openLore(title,sub,desc,extra){
+  document.getElementById('drawer-body').innerHTML=`<div class="kicker">Imperial Archive / dossier</div><h2>${title}</h2><div class="sub">${sub}</div><p>${desc}</p><h4>CONNECTED THREADS</h4><div class="related">${extra}<br><br>Canon notes distinguish the original novels from screen adaptations and expanded-universe accounts. Dates and interpretations remain labeled where chronology is uncertain.<br><br>${sourcesText}</div>`;
+  document.getElementById('drawer').classList.add('open');
+}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');}
+function enter(skip=false){document.getElementById('intro').classList.add('off');if(!skip)toast('ARCHIVE ACCESS GRANTED');document.querySelector('#home').scrollIntoView({behavior:'smooth'});}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200);}
+function randomDiscovery(){
+  const pool=[
+    ...chars.map(c=>[c.name,c.sub,c.desc,c.skills]),
+    ...prophecies.map(p=>[p.title,p.origin,p.summary,p.note]),
+    ...events.map(e=>[e.title,e.tag,e.desc,e.source])
+  ];
+  const x=pool[Math.floor(Math.random()*pool.length)];
+  openLore(...x);
+  toast('A THREAD FOUND YOU');
+}
+function openSearch(){document.getElementById('search-panel').classList.add('open');document.getElementById('search-input').focus();}
+function closeSearch(){document.getElementById('search-panel').classList.remove('open');}
+
+let searchPool=[];
+function buildSearchPool(){
+  searchPool=[
+    ...chars.map(c=>[c.name,c.sub,c.desc,c.skills]),
+    ...events.map(e=>[e.title,e.tag,e.desc,e.source]),
+    ...prophecies.map(p=>[p.title,p.origin,p.summary,p.note]),
+    ...houses.map(h=>[h.name,h.worlds,h.desc,h.extra]),
+    ...factions.map(f=>[f.name,'Faction',f.desc,f.tags])
+  ];
+}
+function doSearch(){
+  const q=document.getElementById('search-input').value.toLowerCase();
+  const hits=q?searchPool.filter(x=>x.join(' ').toLowerCase().includes(q)).slice(0,10):[];
+  document.getElementById('results').innerHTML=q?(hits.map((x,i)=>`<div class="result" onclick="openSearchHit(${i})"><b>${x[0]}</b><br><small style="color:var(--muted)">${x[2]}</small></div>`).join('')||'<div class="result">No matching archive record.</div>'):'';
+  window._lastSearchHits=hits;
+}
+function openSearchHit(i){const x=window._lastSearchHits[i];if(x){closeSearch();openLore(...x);}}
+
+function toggleMobileNav(force){
+  const m=document.getElementById('mobile-nav');
+  m.classList.toggle('open',typeof force==='boolean'?force:!m.classList.contains('open'));
+}
+
+/* Audio */
+const audioTracks=[
+  {name:'ARABIC MELODIES / DESERT TRAVEL',src:'audio/arabic-melodies-desert-travel.mp3'},
+  {name:'THE SAND SURFERS',src:'audio/sand-surfers.mp3'},
+  {name:'DUNE LEGACY',src:'audio/dune-legacy.mp3'}
+];
+let activeTrack=0,player=new Audio(audioTracks[0].src);
+player.loop=true;player.volume=.72;
+function toggleAudioPanel(){document.getElementById('audio-panel').classList.toggle('open');}
+function setTrackVolume(v){player.volume=Number(v)/100;}
+function syncAudioUI(isPlaying){
+  const btn=document.getElementById('sound'),lbl=document.getElementById('sound-label');
+  btn.classList.toggle('playing',isPlaying);
+  btn.dataset.on=isPlaying?'true':'false';
+  lbl.textContent=isPlaying?'SOUND ON':'DESERT SOUND';
+}
+async function playTrack(i){
+  const wasPlaying=!player.paused;
+  player.pause();activeTrack=i;player.src=audioTracks[i].src;player.load();
+  player.volume=Number(document.querySelector('.audio-panel input[type=range]').value)/100;
+  document.querySelectorAll('.track-choice').forEach((b,n)=>b.classList.toggle('active',n===i));
+  document.getElementById('track-status').textContent=audioTracks[i].name;
+  if(wasPlaying||document.getElementById('sound').dataset.on==='true'){
+    try{await player.play();syncAudioUI(true);}catch(e){syncAudioUI(false);toast('PRESS PLAY TO START AUDIO');}
+  }
+}
+async function toggleSound(){
+  if(!player.paused){
+    player.pause();syncAudioUI(false);
+    document.getElementById('track-status').textContent='PAUSED';
+  }else{
+    try{
+      await player.play();syncAudioUI(true);
+      document.getElementById('track-status').textContent='PLAYING · '+audioTracks[activeTrack].name;
+    }catch(e){syncAudioUI(false);toast('AUDIO COULD NOT START — PRESS PLAY AGAIN');}
+  }
+}
+player.addEventListener('ended',()=>{if(!player.loop)syncAudioUI(false);});
+
+/* Continuous flowing spice & dust field */
+const cv=document.getElementById('dust'),cx=cv.getContext('2d');
+let pts=[],scrollMood=0,scrollBoost=0,lastScrollY=scrollY,mouseWind=0,mouseX=-999,mouseY=-999,currentChapter='home';
+const spiceStreams=[
+  {yRatio:.24,amp:36,freq:.0026,speed:.00055,width:44,color:'236,164,74',alpha:.045},
+  {yRatio:.56,amp:48,freq:.0021,speed:.00042,width:62,color:'198,104,48',alpha:.04},
+  {yRatio:.80,amp:32,freq:.0030,speed:.00068,width:50,color:'245,190,94',alpha:.05}
+];
+function sizeDust(){
+  const dpr=Math.min(devicePixelRatio||1,1.5);
+  cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
+  cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
+  cx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.min(360,Math.max(150,Math.floor(innerWidth/2.5)));
+  pts=Array.from({length:count},()=>{
+    const roll=Math.random();
+    const kind=roll>.62?(roll>.93?'ibad':'spice'):'sand';
+    return {
+      x:Math.random()*innerWidth,
+      y:Math.random()*innerHeight,
+      r:kind==='sand'?(Math.random()*.95+.2):(Math.random()*1.65+.55),
+      v:kind==='sand'?(.14+Math.random()*.45):(.28+Math.random()*.72),
+      drift:kind==='sand'?(.3+Math.random()*.7):(.55+Math.random()*1.05),
+      a:kind==='sand'?(.12+Math.random()*.28):(.26+Math.random()*.52),
+      kind,
+      phase:Math.random()*6.28,
+      band:Math.random()*innerHeight
+    };
+  });
+}
+sizeDust();addEventListener('resize',sizeDust);
+addEventListener('scroll',()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  scrollMood=max?scrollY/max:0;
+  scrollBoost=Math.min(2.2,Math.abs(scrollY-lastScrollY)*0.045);
+  lastScrollY=scrollY;
+},{passive:true});
+addEventListener('pointermove',e=>{
+  mouseX=e.clientX;mouseY=e.clientY;
+  mouseWind=(e.clientX/innerWidth-.5)*.75;
+},{passive:true});
+function dust(now=0){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  const t=now||performance.now();
+  const spiceZone=['prophecies','golden','timeline','planets'].includes(currentChapter);
+  scrollBoost*=0.94;
+
+  // Flowing wind-borne melange ribbons
+  spiceStreams.forEach((s,idx)=>{
+    const baseY=innerHeight*s.yRatio;
+    cx.beginPath();
+    for(let x=-20;x<=innerWidth+20;x+=48){
+      const y=baseY+Math.sin(x*s.freq+t*s.speed+idx*2.1)*s.amp+Math.cos(x*0.0012-t*0.0003)*16;
+      if(x===-20)cx.moveTo(x,y);else cx.lineTo(x,y);
+    }
+    cx.lineCap='round';
+    cx.lineWidth=s.width;
+    cx.strokeStyle=`rgba(${s.color},${s.alpha+(spiceZone?0.02:0)})`;
+    cx.stroke();
+  });
+
+  // Flowing spice & sand motes
+  pts.forEach(p=>{
+    const curl=Math.sin(p.phase+t*0.00075+p.y*0.006)*0.55;
+    let dx=p.drift*0.62+mouseWind+curl+(scrollMood-0.5)*0.4;
+    let dy=-p.v*(0.48+scrollBoost*0.45)+Math.cos(p.phase+t*0.0005)*0.16;
+
+    // Gentle cursor air wake
+    const vx=p.x-mouseX,vy=p.y-mouseY,d2=vx*vx+vy*vy;
+    if(d2>1&&d2<14400){
+      const dist=Math.sqrt(d2),f=(1-dist/120)*0.9;
+      dx+=(vx/dist)*f;
+      dy+=(vy/dist)*f*0.6;
+    }
+
+    p.x+=dx;p.y+=dy;
+    if(p.x>innerWidth+8)p.x=-8;
+    if(p.x<-8)p.x=innerWidth+8;
+    if(p.y<-8){p.y=innerHeight+8;p.x=Math.random()*innerWidth;}
+    if(p.y>innerHeight+8){p.y=-8;}
+
+    const shimmer=0.72+0.28*Math.sin(p.phase*2+t*0.0024);
+    if(p.kind==='ibad'){
+      const alpha=Math.min(.75,(p.a+(spiceZone?.18:0))*shimmer);
+      cx.shadowBlur=10;cx.shadowColor='#7bc0cc';
+      cx.fillStyle=`rgba(130,206,220,${alpha})`;
+    }else if(p.kind==='spice'){
+      const alpha=Math.min(.88,(p.a+(spiceZone?.2:0.06))*shimmer);
+      cx.shadowBlur=p.r>1.2?12:6;cx.shadowColor='#f19e38';
+      cx.fillStyle=`rgba(246,180,78,${alpha})`;
+      if(p.r>1.35){
+        cx.beginPath();
+        cx.moveTo(p.x,p.y);
+        cx.lineTo(p.x-dx*4.5,p.y-dy*4.5);
+        cx.lineWidth=p.r*0.7;
+        cx.strokeStyle=`rgba(229,122,48,${alpha*0.42})`;
+        cx.stroke();
+      }
+    }else{
+      cx.shadowBlur=0;
+      cx.fillStyle=`rgba(206,172,120,${p.a*0.65})`;
+    }
+
+    cx.beginPath();
+    cx.ellipse(p.x,p.y,p.r*(p.kind==='sand'?1:1.3),Math.max(.3,p.r*.62),-.25,0,Math.PI*2);
+    cx.fill();
+  });
+  cx.shadowBlur=0;
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(dust);
+}
+dust();
+
+/* Hero parallax */
+const hero=document.querySelector('.hero');
+hero.addEventListener('pointermove',e=>{
+  const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  hero.querySelectorAll('[data-depth]').forEach(el=>{const d=Number(el.dataset.depth);el.style.transform=`translate(${x*d*28}px,${y*d*20}px)`;});
+});
+hero.addEventListener('pointerleave',()=>hero.querySelectorAll('[data-depth]').forEach(el=>el.style.transform=''));
+let ticking=false;
+addEventListener('scroll',()=>{
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+    const y=scrollY;
+    document.querySelectorAll('.hero-scene [data-depth]').forEach(el=>el.style.translate=`0 ${Math.min(y*.12,110)*Number(el.dataset.depth)}px`);
+    ticking=false;
+  });
+},{passive:true});
+
+/* Observers & Init */
+eventObserver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');eventObserver.unobserve(e.target);}}),{threshold:.18});
+const revealIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('seen');}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(x=>revealIo.observe(x));
+
+const sections=document.querySelectorAll('main > section');
+const railDots=document.querySelectorAll('.rail-dot');
+const navLinks=document.querySelectorAll('.nav a');
+const sectionSpy=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    currentChapter=e.target.id||'home';
+    const id='#'+e.target.id;
+    railDots.forEach(d=>d.classList.toggle('active',d.getAttribute('href')===id));
+    navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id));
+  });
+},{rootMargin:'-35% 0px -55% 0px'});
+sections.forEach(s=>sectionSpy.observe(s));
+
+renderTimeline();
+renderChars();
+renderHouses();
+renderProphecyEngine();
+renderPlanetInfo();
+renderFactions();
+showBranch(0,true);
+renderAdapt();
+buildSearchPool();
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeDrawer();closeSearch();toggleMobileNav(false);}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();}
+});
+</script>
+</body>
+</html>
+```
